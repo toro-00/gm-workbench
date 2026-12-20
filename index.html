@@ -444,7 +444,7 @@ body.resizing-col,body.resizing-col *{cursor:col-resize!important;user-select:no
 body.resizing-row,body.resizing-row *{cursor:ns-resize!important;user-select:none!important}
 
 /* 행 왼쪽 막대 자리 + */
-.cat-add{position:absolute;z-index:16;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;border:1.5px solid var(--ink2);background:var(--surface);color:var(--ink);font-size:12px;line-height:11px;padding:0;cursor:pointer;display:none;align-items:center;justify-content:center;font-weight:700}
+.cat-add{position:absolute;z-index:16;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:1.5px solid var(--ink2);background:var(--surface);color:var(--ink);font-size:12px;line-height:11px;padding:0;cursor:pointer;display:none;align-items:center;justify-content:center;font-weight:700}
 .cat-add.on{display:inline-flex}
 .cat-add:hover{background:var(--head-bg);color:var(--head-ink);border-color:var(--head-bg)}
 body.dragging-any .cat-add,body.resizing-row .cat-add{display:none}
@@ -465,6 +465,12 @@ body.dragging-any .cat-add,body.resizing-row .cat-add{display:none}
 .sp-ctx ins{color:var(--accent);text-decoration:none;font-weight:700;background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:3px;padding:0 1px;margin-left:2px}
 .sp-why{display:block;margin-left:calc(3.2em + 30px);font-size:11.5px;color:var(--muted)}
 .sp-none{color:var(--muted)}
+
+/* 사용법 */
+.help{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:13px;line-height:1.6}
+.help dt{font-weight:700;color:var(--ink);white-space:nowrap}
+.help dd{margin:0;color:var(--ink2)}
+.help-foot{margin:14px 0 0;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -478,6 +484,7 @@ body.dragging-any .cat-add,body.resizing-row .cat-add{display:none}
           <button class="ib" id="btnUndo" data-tip="실행 취소 (Ctrl+Z)" aria-label="실행 취소"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
           <button class="ib" id="btnRedo" data-tip="다시 실행 (Ctrl+Y)" aria-label="다시 실행"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
         </div>
+        <button class="ib" id="btnHelp" data-tip="사용법" aria-label="사용법"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2v.1"/></svg></button>
         <button class="tb" id="btnSave" data-tip="자동 저장 상태 · 프로젝트 파일(.gmw) 내보내기">저장 · 내보내기</button>
         <button class="ib" id="btnNew" data-tip="새 시나리오 (새 탭)" aria-label="새 시나리오"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="tb" id="btnOpen" data-tip="프로젝트 파일(.gmw) 불러오기">불러오기</button>
@@ -491,6 +498,7 @@ body.dragging-any .cat-add,body.resizing-row .cat-add{display:none}
       <label class="search">
         <input id="searchInput" type="search" placeholder="스크립트 or 단어 찾기" autocomplete="off" spellcheck="false">
         <span class="search-count" id="searchCount"></span>
+        <button class="sb" id="searchClear" data-tip="검색어 지우기" aria-label="검색어 지우기"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
         <button class="sb" id="searchPrev" data-tip="이전 결과" aria-label="이전"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
         <button class="sb" id="searchNext" data-tip="다음 결과" aria-label="다음"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
         <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
@@ -682,7 +690,7 @@ function normalizeProject(p, keepId) {
     if (r.t === 'h') return { id, t: 'h', title: String(r.title ?? '') };
     if (r.t === 'p') return { id, t: 'p', pt: ptIds.has(r.pt) ? r.pt : out.ptypes[0].id, title: String(r.title ?? ''), note: String(r.note ?? ''), link: String(r.link ?? ''), att: r.att || null, color: hex(r.color), icon: PICONS[r.icon] ? r.icon : null };
     let cats = Array.isArray(r.cats) ? r.cats.map(String) : (r.cat ? oldChain(String(r.cat)) : []);
-    cats = [...new Set(cats.filter(c => catIds.has(c)))];
+    cats = [...new Set(cats.filter(c => catIds.has(c.split('~')[0])))];
     let mcol = hex(r.mcol);
     if (!mcol && r.mc && catIds.has(String(r.mc))) mcol = catColorOf(String(r.mc));
     return { id, t: 's', text: String(r.text ?? ''), memo: String(r.memo ?? ''), cats, mcol, dx: !!r.dx, dc: (typeof r.dc === 'string' && r.dc.trim()) ? r.dc : null };
@@ -706,18 +714,28 @@ const H = { undo: [], redo: [], max: 150 };   // 실행 취소 기록 상한
 /* 분류에는 상위/하위 구분이 없음. 범위가 다른 범위를 감싸면 바깥 열(lane), 안쪽 범위는 안쪽 열에 그림 */
 let CAT = new Map();
 function rebuildCatMap() { CAT = new Map(P.cats.map(c => [c.id, c])); }
-const catIdx = id => P.cats.findIndex(c => c.id === id);
+const catBase = k => String(k).split('~')[0];          // "판정~2" → "판정" (같은 분류의 두 번째 막대)
+const catOf = k => CAT.get(catBase(k));
+const catIdx = id => P.cats.findIndex(c => c.id === catBase(id));
+const hasCat = (r, catId) => r.cats.some(k => catBase(k) === catId);
+function newCatKey(catId) {   // 같은 분류를 겹쳐 하나 더 넣을 때 쓰는 새 열쇠
+  let n = 1; P.rows.forEach(r => r.t === 's' && r.cats.forEach(k => { const [b, s] = String(k).split('~'); if (b === catId && s) n = Math.max(n, +s || 1); }));
+  return catId + '~' + (n + 1);
+}
 let RUNS = [];      // {cat, d, first, last}  (first/last = 전체 행 인덱스, 스크립트 행)
 let COVER = [];     // 행별로 덮고 있는 가장 안쪽 lane (-1 = 없음)
 function computeRuns() {
   rebuildCatMap();
   const rows = P.rows;
   RUNS = []; COVER = rows.map(() => -1);
-  for (const c of P.cats) {
+  const keys = []; const seenK = new Set();
+  rows.forEach(r => { if (r.t === 's') r.cats.forEach(k => { if (!seenK.has(k) && CAT.has(catBase(k))) { seenK.add(k); keys.push(k); } }); });
+  keys.sort((x, y) => catIdx(x) - catIdx(y) || x.length - y.length || (x < y ? -1 : 1));
+  for (const key of keys) {
     let cur = null;
     rows.forEach((r, i) => {
       if (r.t !== 's') return;               // 공백/진행 요소/구분선은 막대가 그대로 통과
-      if (r.cats.includes(c.id)) { if (cur) cur.last = i; else cur = { cat: c.id, d: 0, first: i, last: i }; }
+      if (r.cats.includes(key)) { if (cur) cur.last = i; else cur = { cat: key, d: 0, first: i, last: i }; }
       else if (cur) { RUNS.push(cur); cur = null; }
     });
     if (cur) RUNS.push(cur);
@@ -852,8 +870,8 @@ const rowsEl = $('#rows'), barsEl = $('#bars'), sheet = $('#sheet');
 function rowIndentPx(r, i) {
   const lw = 12;
   let extra = 0;
-  if (r.t === 's') r.cats.forEach(c => { const cc = CAT.get(c); if (cc) extra = Math.max(extra, +cc.indent || 0); });
-  return 18 + (COVER[i] + 1) * lw + extra;
+  if (r.t === 's') r.cats.forEach(c => { const cc = catOf(c); if (cc) extra = Math.max(extra, +cc.indent || 0); });
+  return 32 + (COVER[i] + 1) * lw + extra;
 }
 function descFor(r) { return r.dc != null ? r.dc : P.settings.desc; }
 function rowHTML(r, i) {
@@ -879,7 +897,7 @@ function rowHTML(r, i) {
   }
   // 이름 표시: 해당 분류 구간의 첫 행에만
   let label = '';
-  RUNS.forEach(run => { if (run.first === i) { const cc = CAT.get(run.cat); if (cc && cc.showName) label += `<span class="cat-name" style="background:${esc(cc.color)}">${esc(cc.name)}</span>`; } });
+  RUNS.forEach(run => { if (run.first === i) { const cc = catOf(run.cat); if (cc && cc.showName) label += `<span class="cat-name" style="background:${esc(cc.color)}">${esc(cc.name)}</span>`; } });
   let desc = '';
   if (P.settings.roll20 && !r.dx) desc = `<span class="desc${r.dc != null ? ' custom' : ''}" contenteditable="false" data-act="desc" data-tip="/desc 수정 · 제외">${esc(descFor(r))}</span>`;
   const copied = P.copied[r.id] ? ' copied' : '';
@@ -956,7 +974,7 @@ function layoutBars() {
     const top = base + a.offsetTop + 5, bot = base + b.offsetTop + b.offsetHeight - 5;
     const left = 44 + 6 + run.d * 12;
     const ri = RUNS.indexOf(run);
-    const c = CAT.get(run.cat);
+    const c = catOf(run.cat);
     html += `<div class="bar" data-run="${ri}" style="left:${left}px;top:${top}px;height:${Math.max(8, bot - top)}px;--bc:${esc(c ? c.color : '#999')}" data-tip="${esc(c ? c.name : '')} · 가운데를 끌면 이동, 끝을 끌면 범위 조절"><span class="hd t"></span><span class="hd b"></span></div>`;
   }
   const mx = sw - clamp(P.settings.memoW, 160, Math.max(160, sw - 320)) + 8;
@@ -1142,8 +1160,13 @@ function splitText(id, s, e) {
 /* 분류 켜기/끄기: 고른 행 모두에 있으면 빼고, 아니면 모두에 넣음 */
 function toggleCat(ids, catId) {
   const rows = ids.map(rowById).filter(r => r && r.t === 's');
-  const all = rows.every(r => r.cats.includes(catId));
-  commit(() => rows.forEach(r => { r.cats = all ? r.cats.filter(c => c !== catId) : [...new Set([...r.cats, catId])]; }));
+  const all = rows.every(r => hasCat(r, catId));
+  commit(() => rows.forEach(r => { r.cats = all ? r.cats.filter(c => catBase(c) !== catId) : (hasCat(r, catId) ? r.cats : [...r.cats, catId]); }));
+}
+function addCatAgain(ids, catId) {
+  const key = newCatKey(catId); const c = CAT.get(catId);
+  commit(() => ids.forEach(id => { const r = rowById(id); if (r && r.t === 's') r.cats = [...r.cats, key]; }));
+  toast(`「${c ? c.name : '분류'}」 막대를 하나 더 넣었어요`);
 }
 function clearCats(ids) { commit(() => ids.forEach(id => { const r = rowById(id); if (r && r.t === 's') r.cats = []; })); }
 function insertProgress(afterId, ptId) { insertAt(afterId ? idx(afterId) + 1 : P.rows.length, 'p', ptId); }
@@ -1371,9 +1394,10 @@ function catSubmenu(ids, anchorRect) {
   const rows = ids.map(rowById);
   const items = [{ header: ids.length > 1 ? `분류 · 선택 ${ids.length}개 (누를 때마다 켜고 끔)` : '분류 (누를 때마다 켜고 끔)' }];
   P.cats.forEach(c => items.push({
-    label: c.name, dot: c.color, chk: rows.every(r => r.cats.includes(c.id)),
+    label: c.name, dot: c.color, chk: rows.every(r => hasCat(r, c.id)),
     act: () => toggleCat(ids, c.id),
   }));
+  if (P.cats.length) items.push({ label: '같은 분류 하나 더 겹쳐 넣기', icon: ICO.plus, id: 'm-catdup', sub: () => [{ header: '막대를 하나 더 (따로 움직여요)' }, ...P.cats.map(c => ({ label: c.name, dot: c.color, act: () => addCatAgain(ids, c.id) }))] });
   items.push('-');
   items.push({ label: '분류 모두 해제', icon: ICO.uncopy, disabled: rows.every(r => !r.cats.length), act: () => clearCats(ids) });
   items.push({ label: '새 분류 만들기…', icon: ICO.plus, act: () => setTimeout(() => newCatForm(ids, anchorRect), 0) });
@@ -1811,7 +1835,7 @@ function beginRowDrag(id, e) {
     kind: 'row',
     move(ev) {
       ghostAt(ev, label);
-      tgt = allScripts ? memoTargetAt(ev, set) : null; markMemoTarget(tgt);
+      tgt = allScripts ? memoTargetAt(ev) : null; markMemoTarget(tgt);
       if (tgt) { gap = null; hideInd(); ghostAt(ev, label + ' → 메모로'); return; }
       gap = gapAt(ev.clientY);
       // 표시: 놓을 자리의 분류 깊이에 맞춰 선 시작점을 들여씀
@@ -1823,8 +1847,20 @@ function beginRowDrag(id, e) {
     end() {
       cleanupDrag();
       if (tgt) {
-        const moved = ids.map(rowById).map(r => joinMemo(r.text, r.memo)).filter(Boolean).join('\n');
-        commit(() => { const t = rowById(tgt); t.memo = joinMemo(t.memo, moved); P.rows = P.rows.filter(r => !set.has(r.id)); ids.forEach(x => { ui.sel.delete(x); delete P.copied[x]; }); });
+        const self = set.has(tgt);
+        commit(() => {
+          const t = rowById(tgt);
+          if (self) {   // 같은 줄로: 그 줄의 글이 메모로 가고, 줄은 남음 (여러 줄이면 나머지 줄의 글·메모도 함께)
+            const others = ids.filter(x => x !== tgt).map(rowById);
+            const before = others.filter(r => idx(r.id) < idx(tgt)), after = others.filter(r => idx(r.id) > idx(tgt));
+            const parts = [...before.map(r => joinMemo(r.text, r.memo)), t.text, ...after.map(r => joinMemo(r.text, r.memo))].filter(Boolean).join('\n');
+            t.memo = joinMemo(parts, t.memo); t.text = '';
+            const rm = new Set(others.map(r => r.id)); P.rows = P.rows.filter(r => !rm.has(r.id)); others.forEach(r => { ui.sel.delete(r.id); delete P.copied[r.id]; });
+          } else {
+            const moved = ids.map(rowById).map(r => joinMemo(r.text, r.memo)).filter(Boolean).join('\n');
+            t.memo = joinMemo(t.memo, moved); P.rows = P.rows.filter(r => !set.has(r.id)); ids.forEach(x => { ui.sel.delete(x); delete P.copied[x]; });
+          }
+        });
         toast(`스크립트 ${ids.length}개를 메모로 옮겼어요 · Ctrl+Z로 되돌리기`);
       } else if (gap != null) moveRows(ids, gap, 'adopt');
     },
@@ -1929,7 +1965,7 @@ function startMemoBarDrag(m, mode, bar, e) {
 function startBarDrag(run, mode, bar, e) {
   document.body.classList.add(mode === 'move' ? 'dragging-any' : 'resizing-row');
   hideGap(); hideSelPop(); closeMenus(0);
-  const c = CAT.get(run.cat);
+  const c = catOf(run.cat);
   if (mode === 'move') {
     bar.classList.add('moving');
     const ids = P.rows.slice(run.first, run.last + 1).map(r => r.id);
@@ -1976,7 +2012,7 @@ function startBarDrag(run, mode, bar, e) {
 
 /* 막대를 한 번 누르면: 지우기 · 색 바꾸기 */
 function barMenu(run, at) {
-  const c = CAT.get(run.cat); if (!c) return;
+  const c = catOf(run.cat); if (!c) return;
   const n = P.rows.slice(run.first, run.last + 1).filter(r => r.t === 's' && r.cats.includes(run.cat)).length;
   openMenu([
     { header: `${c.name} · ${n}행` },
@@ -2008,9 +2044,9 @@ sheet.addEventListener('mousemove', e => {
   if (!rowEl) { catAdd.classList.remove('on'); catAddRow = null; return; }
   const i = idx(rowEl.dataset.id); if (i < 0) return;
   const ind = rowIndentPx(P.rows[i], i);
-  if (x < 40 || x > 44 + ind + 8) { catAdd.classList.remove('on'); catAddRow = null; return; }
+  if (x < 40 || x > 44 + ind) { catAdd.classList.remove('on'); catAddRow = null; return; }
   catAddRow = rowEl.dataset.id;
-  catAdd.style.left = (44 + 4 + (COVER[i] + 1) * 12) + 'px';
+  catAdd.style.left = (44 + 7 + (COVER[i] + 1) * 12) + 'px';
   catAdd.style.top = (rowsEl.offsetTop + rowEl.offsetTop + 9 + (parseFloat(getComputedStyle(rowEl).fontSize) * 1.65) / 2) + 'px';
   catAdd.classList.add('on');
 });
@@ -2106,6 +2142,7 @@ const sIn = $('#searchInput');
 sIn.addEventListener('input', () => { ui.search.q = sIn.value; ui.search.cur = 0; runSearch(true); });
 sIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); searchStep(e.shiftKey ? -1 : 1); } if (e.key === 'Escape') { sIn.value = ''; ui.search.q = ''; runSearch(false); sIn.blur(); } });
 $('#searchNext').onclick = e => { e.preventDefault(); searchStep(1); };
+$('#searchClear').onclick = e => { e.preventDefault(); sIn.value = ''; ui.search.q = ''; ui.search.cur = 0; runSearch(false); sIn.focus(); };
 $('#searchPrev').onclick = e => { e.preventDefault(); searchStep(-1); };
 
 document.addEventListener('keydown', e => {
@@ -2551,6 +2588,34 @@ function openSpellDialog() {
   });
 }
 
+
+/* ---------------- 사용법 ---------------- */
+const HELP = [
+  ['원문 가져오기', '원문을 붙여넣거나 PDF를 끌어다 놓으면 문장마다 스크립트로 나눠요. 아래 「이름 바꾸기」 칸에 KPC → 서한처럼 적고 「변환하기」를 누르면 조사까지 맞춰 바꿔요.'],
+  ['넣기', '행 사이에 마우스를 올리면 가운데에 +가 나와요. 스크립트·공백·목차 구분선·진행 요소 중에서 골라 넣어요.'],
+  ['고치기', '글자를 한 번 누르면 편집할 수 있어요. 편집 중에 글자 일부를 드래그해 고르면 「선택한 부분 분리」가 나와요.'],
+  ['옮기기', '글자를 잡고 바로 끌면 행이 옮겨져요. Ctrl·Shift+클릭으로 여러 행을 골라 함께 옮길 수 있어요. 메모 칸에 놓으면 메모로 들어가요.'],
+  ['분류 막대', '행 왼쪽 막대 자리의 +나 ⋯ 메뉴로 분류를 켜고 꺼요. 막대 가운데를 끌면 이동, 끝을 끌면 늘이고 줄여요. 막대를 한 번 누르면 지우기·색 바꾸기가 나와요. 같은 분류를 겹쳐 하나 더 넣을 수도 있어요.'],
+  ['메모', '메모 칸의 ⋯이나 우클릭으로 메모 색을 정해요. 색 막대 끝을 끌어 범위를 바꿔요.'],
+  ['우클릭', '스크립트·메모·구분선·진행 요소 어디서나 우클릭하면 ⋯ 메뉴가 그 자리에 열려요.'],
+  ['Roll20', '상단 스위치를 켜면 모든 스크립트 앞에 /desc가 붙어요. /desc를 눌러 행마다 고치거나 뺄 수 있어요.'],
+  ['검사', '「맞춤법 검사」로 띄어쓰기와 자주 틀리는 말을 간단히 찾아요. 완벽하지 않으니 마지막엔 직접 읽어 봐 주세요.'],
+  ['저장', '작업은 이 브라우저에 자동 저장돼요. 「저장 · 내보내기」로 .gmw 파일을 백업해 두고, 「불러오기」로 다른 컴퓨터에서 열어요.'],
+  ['단축키', 'Ctrl+Z 실행 취소 · Ctrl+Y 다시 실행 · Esc 선택 해제 · Enter 검색 다음 결과'],
+];
+function openHelp() {
+  const body = document.createElement('div');
+  body.innerHTML = `<dl class="help">${HELP.map(([h, t]) => `<dt>${esc(h)}</dt><dd>${esc(t)}</dd>`).join('')}</dl><p class="help-foot">이 창은 상단의 <b>?</b> 단추로 언제든 다시 열 수 있어요.</p>`;
+  dialog({ title: '사용법', body, wide: true, buttons: [{ label: '시작하기', cls: 'primary', value: 'ok' }] });
+}
+$('#btnHelp').onclick = openHelp;
+function maybeFirstHelp() {
+  let seen = false; try { seen = !!localStorage.getItem('gmw-help-seen'); } catch (e) { seen = true; }
+  if (seen) return;
+  try { localStorage.setItem('gmw-help-seen', '1'); } catch (e) { }
+  setTimeout(() => { if (!document.querySelector('.dlg-back')) openHelp(); }, 300);
+}
+
 /* ---------------- 저장 · 내보내기 / 불러오기 ---------------- */
 function fileName(suffix) {
   const base = (P.meta.title || '새 시나리오').replace(/[\\/:*?"<>|\n\r\t]+/g, ' ').trim().slice(0, 80) || '새 시나리오';
@@ -2563,9 +2628,9 @@ function openSaveDialog() {
   const body = document.createElement('div');
   const lastExp = +(localStorage.getItem('gmw-exp-' + P.id) || 0);
   body.innerHTML = `<p><b>자동 저장:</b> ${st === 'error' ? '<span style="color:var(--danger)">저장 오류 — 지금 파일로 내보내 두세요.</span>' : '이 브라우저 안에 자동으로 저장되고 있어요. 새로고침해도 그대로 남아요.'}</p>
-    <div class="fld">파일 이름에 붙일 문구 (선택)<input type="text" id="sfx" placeholder="예: 3회차 플레이 후" value="${esc(P.settings.suffix || '')}"></div>
+    <div class="fld">파일 이름에 붙일 문구 (선택)<input type="text" id="sfx" placeholder="ex) 크툴루의 부름 OOO시나리오" value="${esc(P.settings.suffix || '')}"></div>
     <div class="fname">저장될 파일: <b id="fnPrev"></b></div>
-    <div class="note">브라우저 데이터를 지우면 자동 저장본도 사라질 수 있어요. 중요한 작업은 프로젝트 파일(.gmw)로 내보내 따로 보관하세요. 파일은 브라우저의 기본 다운로드 폴더에 저장되고, 다른 컴퓨터에서 불러오기로 열 수 있어요.<br>마지막 내보내기: ${lastExp ? new Date(lastExp).toLocaleString('ko-KR') : '아직 없음'}</div>`;
+    <div class="note">브라우저 데이터를 지우면 자동 저장본도 사라질 수 있어요. 중요한 작업은 프로젝트 파일(.gmw)로 내보내 따로 보관하세요. ${window.showSaveFilePicker ? '내보내기를 누르면 저장할 위치와 이름을 고르는 창이 떠요.' : '이 브라우저에서는 기본 다운로드 폴더에 저장돼요. (Chrome·Edge에서는 저장할 위치를 고를 수 있어요.)'} 다른 컴퓨터에서 불러오기로 열 수 있어요.<br>마지막 내보내기: ${lastExp ? new Date(lastExp).toLocaleString('ko-KR') : '아직 없음'}</div>`;
   const upd = () => { body.querySelector('#fnPrev').textContent = fileName(body.querySelector('#sfx').value); };
   body.querySelector('#sfx').addEventListener('input', upd); upd();
   dialog({
@@ -2575,7 +2640,7 @@ function openSaveDialog() {
       check: back => {
         const sfx = back.querySelector('#sfx').value.trim();
         if (sfx !== (P.settings.suffix || '')) { P.settings.suffix = sfx; touch(); }
-        exportFile(sfx); return true;
+        exportFile(sfx); return true;   // 저장 창은 이 클릭 안에서 바로 열어야 함
       }
     }],
   });
@@ -2584,11 +2649,30 @@ function exportFile(sfx) {
   syncAll();
   const data = { format: 'gmw', version: 1, app: '스크립트 편집기', exportedAt: new Date().toISOString(), project: JSON.parse(JSON.stringify(P)), attachments: usedAtt() };
   const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/octet-stream' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName(sfx);
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  try { localStorage.setItem('gmw-exp-' + P.id, Date.now()); } catch (e) { }
-  toast('프로젝트 파일을 내보냈어요');
+  const name = fileName(sfx);
+  const done = msg => { try { localStorage.setItem('gmw-exp-' + P.id, Date.now()); } catch (e) { } toast(msg || '프로젝트 파일을 내보냈어요'); };
+  const fallback = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    done('프로젝트 파일을 다운로드 폴더에 내보냈어요');
+  };
+  // Chrome·Edge: 저장 위치와 이름을 고르는 창 (지원하지 않는 브라우저는 기본 다운로드)
+  if (window.showSaveFilePicker && window.isSecureContext) {
+    let pick;
+    try { pick = window.showSaveFilePicker({ suggestedName: name, types: [{ description: '스크립트 편집기 프로젝트 (.gmw)', accept: { 'application/octet-stream': ['.gmw'] } }] }); }
+    catch (e) { fallback(); return; }
+    pick.then(async h => {
+      const w = await h.createWritable(); await w.write(blob); await w.close();
+      done(`「${h.name}」로 저장했어요`);
+    }).catch(e => {
+      if (e && e.name === 'AbortError') toast('저장을 취소했어요');
+      else if (e && (e.name === 'SecurityError' || e.name === 'NotAllowedError')) fallback();
+      else toast('파일을 저장하지 못했어요. 다시 시도해 주세요.');
+    });
+    return;
+  }
+  fallback();
 }
 function parseGmw(text) {
   let d; try { d = JSON.parse(text); } catch (e) { throw new Error('프로젝트 파일 형식이 아니에요 (읽을 수 없는 파일).'); }
@@ -2738,7 +2822,7 @@ $('#sidebarInner').addEventListener('change', e => {
 });
 $('#sidebarInner').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.target.blur(); });
 function deleteCat(cat) {
-  const used = P.rows.filter(r => r.t === 's' && r.cats.includes(cat.id)).length;
+  const used = P.rows.filter(r => r.t === 's' && hasCat(r, cat.id)).length;
   dialog({
     title: `「${cat.name}」 분류를 지울까요?`,
     body: `<p>${used ? `이 분류가 지정된 스크립트 ${used}개에서 이 분류만 빠져요.` : '이 분류가 지정된 스크립트는 없어요.'}</p><p>실행 취소로 되돌릴 수 있어요.</p>`,
@@ -2746,7 +2830,7 @@ function deleteCat(cat) {
   }).then(ok => {
     if (!ok) return;
     commit(() => {
-      P.rows.forEach(r => { if (r.t === 's') r.cats = r.cats.filter(c => c !== cat.id); });
+      P.rows.forEach(r => { if (r.t === 's') r.cats = r.cats.filter(c => catBase(c) !== cat.id); });
       P.cats = P.cats.filter(c => c !== cat);
     });
   });
@@ -2795,6 +2879,7 @@ async function boot() {
   if (rec && localStorage.getItem('gmw-emg-' + id)) { dirty = true; saveNow(); }
   requestAnimationFrame(() => { measureTop(); layoutBars(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutBars);
+  maybeFirstHelp();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
 // 테스트·진단용 (데이터는 밖으로 보내지 않음)
