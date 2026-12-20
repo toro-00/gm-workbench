@@ -175,7 +175,9 @@ html[data-theme="dark"] .r20[aria-checked="true"] .r20-on{color:#1c1916}
 .sh-script{flex:1;padding:0 16px;display:flex;align-items:center}
 .sh-memo{width:var(--memow);padding:0 16px;display:flex;align-items:center;border-left:2px dashed rgba(236,232,225,.55)}
 .rows{position:relative;font-size:var(--fs)}
-.sheet:before{content:"";position:absolute;top:38px;bottom:0;left:calc(100% - var(--memow) - 1px);border-left:2px dashed var(--memo-line);pointer-events:none}
+.row.s .c-memo,.row.blank .c-memo{border-left:2px dashed var(--memo-line)}
+.sheet-tail{position:relative}
+.sheet.has-rows .sheet-tail:before{content:"";position:absolute;top:0;bottom:0;left:calc(100% - var(--memow));border-left:2px dashed var(--memo-line);pointer-events:none}
 .row{position:relative;display:grid;grid-template-columns:var(--copyw) minmax(0,1fr) var(--memow);border-bottom:1px dashed var(--line);min-height:calc(var(--fs)*1.65 + 18px);cursor:default}
 .row:hover{background:var(--hover)}
 .row.selected{background:var(--sel)}
@@ -254,9 +256,9 @@ html[data-theme="dark"] .desc.custom{background:rgba(120,160,210,.16);color:#9cc
 .bgrip:hover{opacity:.9}
 
 /* 메모 색 · 메모 메뉴 */
-.c-memo.colored{padding-left:22px}
-.c-memo.colored:before{content:"";position:absolute;left:9px;top:11px;bottom:11px;width:3px;border-radius:2px;background:var(--mcol)}
-.c-memo.colored .m{color:var(--ink2)}
+.c-memo.inbar{padding-left:22px}
+.bar.mbar{cursor:default}
+.bar.mbar .hd{cursor:ns-resize}
 .mmore{position:absolute;top:8px;right:6px;width:24px;height:22px;border:0;background:transparent;border-radius:5px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;font-size:15px;line-height:1;opacity:0}
 .row:hover .mmore,.mmore.open{opacity:.7}
 .mmore:hover,.mmore.open{opacity:1;background:var(--hover);color:var(--ink)}
@@ -328,6 +330,7 @@ html[data-theme="dark"] .desc.custom{background:rgba(120,160,210,.16);color:#9cc
 .btn{height:28px;padding:0 12px;border:1px solid var(--line-strong);border-radius:14px;background:transparent;cursor:pointer;font-size:13px}
 .btn:hover{background:var(--hover)}
 .btn.primary{background:var(--head-bg);color:var(--head-ink);border-color:var(--head-bg)}
+.btn.accent{border-color:var(--head-bg);color:var(--ink);font-weight:600}
 .btn.primary:hover{filter:brightness(1.15)}
 .btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
 
@@ -345,13 +348,28 @@ html[data-theme="dark"] .desc.custom{background:rgba(120,160,210,.16);color:#9cc
 
 /* dialog */
 .dlg-back{position:fixed;inset:0;z-index:300;background:rgba(30,22,16,.35);display:flex;align-items:center;justify-content:center;padding:20px}
-.dlg{width:min(460px,100%);background:var(--pop);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px 22px 18px}
+.dlg{max-height:94vh;overflow:auto;width:min(460px,100%);background:var(--pop);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px 22px 18px}
 .dlg.wide{width:min(860px,100%)}
 .dlg h3{margin:0 0 8px;font-family:var(--font-serif);font-size:18px}
 .dlg p{margin:6px 0;line-height:1.6;color:var(--ink2);font-size:13.5px}
 .dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .dlg textarea{width:100%;height:min(56vh,520px);resize:vertical;border:1px solid var(--line);border-radius:6px;background:var(--surface2);color:var(--ink);padding:12px;font:13.5px/1.65 var(--font-ui);outline:0}
 .dlg textarea:focus{border-color:var(--accent)}
+.rawnames{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface2)}
+.rn-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.rn-head b{color:var(--ink);font-size:13.5px}
+.rn-acts{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.namebox{margin-top:8px}
+.nb-rows{display:flex;flex-direction:column;gap:6px}
+.nb-row{display:flex;align-items:center;gap:8px}
+.nb-row input{flex:1;min-width:0;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--pop);color:var(--ink);padding:0 10px;font:inherit;font-size:13.5px}
+.nb-row input:focus{outline:0;border-color:var(--accent)}
+.nb-arrow{color:var(--muted)}
+.nb-del{width:26px;height:26px;border:0;background:transparent;color:var(--muted);border-radius:5px;cursor:pointer;font-size:16px}
+.nb-del:hover{background:var(--hover);color:var(--ink)}
+.nb-opts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px}
+.nb-preview{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.dlg textarea{height:min(38vh,420px)}
 .rawfile{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:13px;flex-wrap:wrap}
 .rawstat{color:var(--muted);font-size:12.5px}
 .dlg.dropping{outline:3px dashed var(--accent);outline-offset:-8px}
@@ -458,6 +476,7 @@ body.resizing-row,body.resizing-row *{cursor:ns-resize!important;user-select:non
         <button class="tb2" id="btnSplitSel" data-tip="본문에서 드래그해 고른 부분을 별도 스크립트로 분리">분리</button>
       </div>
       <div class="toolbar-right">
+        <button class="tb2" id="btnNames" data-tip="kpc·탐사자 같은 단어를 이름으로 바꾸기 (조사 맞춤)">이름 바꾸기</button>
         <button class="tb2" id="btnRaw" data-tip="원문을 붙여넣어 스크립트로 분리">원문 가져오기</button>
         <button class="ib sm" id="btnResetCopy" data-tip="복사 표시 모두 초기화" aria-label="복사 표시 초기화"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/><path d="M3 3l18 18" class="slash"/></svg></button>
       </div>
@@ -595,7 +614,7 @@ function newProject(id) {
     rows: [],
     cats: defaultCats(),
     ptypes: defaultPtypes(),
-    settings: { theme: 'white', roll20: false, fs: 15, memoW: 360, desc: '/desc', suffix: '' },
+    settings: { theme: 'white', roll20: false, fs: 15, memoW: 360, desc: '/desc', suffix: '', names: [{ from: '', to: '' }, { from: '', to: '' }], particles: true, nameCase: true },
     copied: {},
     createdAt: Date.now(),
   };
@@ -610,6 +629,9 @@ function normalizeProject(p, keepId) {
   out.meta = Object.assign(newProject().meta, p.meta || {});
   out.settings = Object.assign(newProject().settings, p.settings || {});
   if (!['white', 'dark'].includes(out.settings.theme)) out.settings.theme = 'white';
+  if (!Array.isArray(out.settings.names) || !out.settings.names.length) out.settings.names = [{ from: '', to: '' }, { from: '', to: '' }];
+  out.settings.names = out.settings.names.map(n => ({ from: String((n && n.from) || ''), to: String((n && n.to) || '') }));
+  out.settings.particles = out.settings.particles !== false; out.settings.nameCase = out.settings.nameCase !== false;
   out.raw = typeof p.raw === 'string' ? p.raw : '';
   const srcCats = Array.isArray(p.cats) ? p.cats.filter(c => c && c.id) : null;
   // 예전 버전(상위/하위 분류)에서 넘어온 경우: 상위 분류도 함께 지정된 것으로 바꿈
@@ -680,7 +702,17 @@ function computeRuns() {
     r.d = d; placed.push(r);
   }
   RUNS.forEach(run => { for (let i = run.first; i <= run.last; i++) COVER[i] = Math.max(COVER[i], run.d); });
+  // 메모 색 막대: 같은 색 메모가 이어지면 하나의 막대 (진행 요소·구분선에서 끊김, 공백은 통과)
+  MRUNS = []; let mc = null;
+  rows.forEach((r, i) => {
+    if (r.t === 'b') return;
+    if (r.t === 's' && r.mcol) { if (mc && mc.color === r.mcol) mc.last = i; else { if (mc) MRUNS.push(mc); mc = { color: r.mcol, first: i, last: i }; } }
+    else if (mc) { MRUNS.push(mc); mc = null; }
+  });
+  if (mc) MRUNS.push(mc);
+  INMEMO = new Set(); MRUNS.forEach(m => { for (let i = m.first; i <= m.last; i++) INMEMO.add(i); });
 }
+let MRUNS = [], INMEMO = new Set();
 function runAt(catId, i) { return RUNS.find(r => r.cat === catId && r.first <= i && r.last >= i) || null; }
 /* 끼워 넣을 자리의 분류: 위·아래 스크립트가 함께 가진 분류 */
 function contextAt(rows, start, end) {
@@ -828,7 +860,7 @@ function rowHTML(r, i) {
     `<div class="c-copy"><button class="copy${copied}" data-act="copy" data-tip="${copied ? '복사됨 · 다시 누르면 표시 해제' : '복사'}" aria-label="복사">${ICO.copy}</button></div>` +
     `<div class="c-text" style="--ind:${rowIndentPx(r, i)}px"><div class="tx">${label}${desc}<span class="t" contenteditable="plaintext-only" spellcheck="false" data-f="text">${edv(r.text)}</span></div>` +
     `<button class="more" data-act="menu" data-tip="분류 · 행 메뉴" aria-label="행 메뉴">⋯</button></div>` +
-    `<div class="c-memo${r.mcol ? ' colored' : ''}"${mc}><div class="m" contenteditable="plaintext-only" spellcheck="false" data-f="memo">${edv(r.memo)}</div><button class="mmore" data-act="memomenu" data-tip="메모 색" aria-label="메모 메뉴">⋯</button></div></div>`;
+    `<div class="c-memo${INMEMO.has(i) ? ' inbar' : ''}"${mc}><div class="m" contenteditable="plaintext-only" spellcheck="false" data-f="memo">${edv(r.memo)}</div><button class="mmore" data-act="memomenu" data-tip="메모 색" aria-label="메모 메뉴">⋯</button></div></div>`;
 }
 function shortUrl(u) { try { const x = new URL(u); return x.hostname + (x.pathname.length > 1 ? x.pathname.slice(0, 18) + (x.pathname.length > 18 ? '…' : '') : ''); } catch (e) { return u.slice(0, 30); } }
 
@@ -850,6 +882,7 @@ function render(opt = {}) {
   const fi = opt.keepFocus !== false ? focusInfo() : null;
   computeRuns();
   rendering = true;
+  sheet.classList.toggle('has-rows', P.rows.length > 0);
   if (!P.rows.length) {
     rowsEl.innerHTML = `<div class="empty">원문을 붙여넣어 스크립트로 나누거나, 새 스크립트를 추가하세요.<div class="empty-actions"><button class="btn primary" data-act="raw">원문 가져오기</button><button class="btn" data-act="addfirst">+ 새 스크립트</button></div></div>`;
   } else {
@@ -898,6 +931,12 @@ function layoutBars() {
     const c = CAT.get(run.cat);
     html += `<div class="bar" data-run="${ri}" style="left:${left}px;top:${top}px;height:${Math.max(8, bot - top)}px;--bc:${esc(c ? c.color : '#999')}" data-tip="${esc(c ? c.name : '')} · 가운데를 끌면 이동, 끝을 끌면 범위 조절"><span class="hd t"></span><span class="hd b"></span></div>`;
   }
+  const mx = sw - clamp(P.settings.memoW, 160, Math.max(160, sw - 320)) + 8;
+  MRUNS.forEach((m, k) => {
+    const a = els[m.first], b = els[m.last]; if (!a || !b) return;
+    const top = base + a.offsetTop + 7, bot = base + b.offsetTop + b.offsetHeight - 7;
+    html += `<div class="bar mbar" data-mrun="${k}" style="left:${mx}px;top:${top}px;height:${Math.max(8, bot - top)}px;--bc:${esc(m.color)}" data-tip="메모 색 · 끝을 끌면 범위 조절"><span class="hd t"></span><span class="hd b"></span></div>`;
+  });
   barsEl.innerHTML = html;
 }
 let barsRAF = 0;
@@ -1353,10 +1392,11 @@ function insertItems(gap) {
     ...P.ptypes.map(pt => ({ label: pt.name, icon: `<span style="color:${esc(pt.color)};display:inline-flex">${picon(pt.icon)}</span>`, act: () => insertAt(gap, 'p', pt.id) })),
   ];
 }
-function rowMenu(row, btn) {
-  const at = btn.getBoundingClientRect();
-  btn.classList.add('open');
-  const onClose = () => btn.classList.remove('open');
+function rowMenu(row, btn, point) {
+  const at = point || btn.getBoundingClientRect();
+  btn && btn.classList.add('open');
+  const onClose = () => btn && btn.classList.remove('open');
+  const ts = currentTextSel();
   const i = idx(row.id);
   const multiDel = ui.sel.has(row.id) && ui.sel.size > 1;
   const common = [
@@ -1376,6 +1416,8 @@ function rowMenu(row, btn) {
   const ids = targetIdsFor(row), multi = ids.length > 1;
   const up = neighborScript(row.id, -1), dn = neighborScript(row.id, 1);
   openMenu([
+    ts && ts.id === row.id ? { label: '선택한 부분 분리', icon: ICO.split, id: 'm-split', act: () => splitText(ts.id, ts.s, ts.e) } : null,
+    ts && ts.id === row.id ? '-' : null,
     { label: multi ? `분류 지정 (선택 ${ids.length}개)` : '분류 지정', icon: ICO.tag, sub: () => catSubmenu(ids, at), id: 'm-cat' },
     '-',
     { label: row.dx ? '/desc 다시 붙이기' : '/desc 제외', icon: ICO.desc, id: 'm-dx', act: () => commit(() => ids.forEach(id => { rowById(id).dx = !row.dx; })) },
@@ -1389,10 +1431,11 @@ function rowMenu(row, btn) {
     { label: multi ? `선택한 ${ids.length}개 삭제` : '삭제', icon: ICO.trash, danger: true, id: 'm-del', act: () => deleteRows(multi ? orderedSel() : [row.id]) },
   ], at, { onClose });
 }
-function memoMenu(row, btn) {
-  const at = btn.getBoundingClientRect();
-  btn.classList.add('open');
-  openMenu([{ header: '메모 색' }, { render: box => swatchesBox(box, row.mcol, c => { closeMenus(0); commit(() => { row.mcol = c; }); }, true, '기본색') }], at, { onClose: () => btn.classList.remove('open') });
+function memoMenu(row, btn, point) {
+  const at = point || btn.getBoundingClientRect();
+  btn && btn.classList.add('open');
+  const ids = targetIdsFor(row);
+  openMenu([{ header: ids.length > 1 ? `메모 색 · 선택 ${ids.length}개` : '메모 색' }, { render: box => swatchesBox(box, row.mcol, c => { closeMenus(0); commit(() => ids.forEach(id => { const r = rowById(id); if (r && r.t === 's') r.mcol = c; })); }, true, '기본색') }], at, { onClose: () => btn && btn.classList.remove('open') });
 }
 function descPop(row, at) {
   openMenu([{ header: 'Roll20 /desc · 이 스크립트' }, {
@@ -1510,6 +1553,15 @@ rowsEl.addEventListener('click', e => {
   if (act === 'picon') { e.stopPropagation(); const pt = P.ptypes.find(t => t.id === row.pt); return iconPop(actEl.getBoundingClientRect(), row.icon || pt.icon, k => commit(() => { row.icon = k === pt.icon ? null : k; })); }
   if (act === 'plink') { e.preventDefault(); if (/^https?:\/\//i.test(row.link)) window.open(row.link, '_blank', 'noopener'); return; }
   if (act === 'patt') { const a = ATT[row.att]; if (!a) return; const l = document.createElement('a'); l.href = a.data; l.download = a.name; document.body.append(l); l.click(); l.remove(); return; }
+});
+/* 우클릭 = ⋯ 메뉴 (메모 칸은 메모 메뉴) */
+rowsEl.addEventListener('contextmenu', e => {
+  const rowEl = e.target.closest('.row'); if (!rowEl) return;
+  const row = rowById(rowEl.dataset.id); if (!row) return;
+  e.preventDefault();
+  const point = { x: e.clientX + 2, y: e.clientY + 2 };
+  if (row.t === 's' && e.target.closest('.c-memo')) memoMenu(row, rowEl.querySelector('.mmore'), point);
+  else rowMenu(row, rowEl.querySelector('.more'), point);
 });
 /* 빈 영역을 눌러도 편집 위치로 */
 rowsEl.addEventListener('mousedown', e => {
@@ -1686,6 +1738,7 @@ function cleanupDrag() {
 barsEl.addEventListener('pointerdown', e => {
   const bar = e.target.closest('.bar'); if (!bar || e.button !== 0) return;
   e.preventDefault(); e.stopPropagation();
+  if (bar.dataset.mrun != null) { const m = MRUNS[+bar.dataset.mrun]; const md = e.target.classList.contains('t') ? 'top' : e.target.classList.contains('b') ? 'bottom' : null; if (m && md) startMemoBarDrag(m, md, bar, e); return; }
   const run = RUNS[+bar.dataset.run]; if (!run) return;
   const mode = e.target.classList.contains('t') ? 'top' : e.target.classList.contains('b') ? 'bottom' : 'move';
   const sx = e.clientX, sy = e.clientY;
@@ -1730,6 +1783,36 @@ function validRunGaps(run) {
   const ok = [];
   for (let g = 0; g <= P.rows.length; g++) if (!(g > run.first && g <= run.last)) ok.push(g);
   return ok;
+}
+function startMemoBarDrag(m, mode, bar, e) {
+  // 메모 색 막대: 끝을 끌어 범위 조절 (진행 요소·구분선은 넘지 않음)
+  let lo = m.first, hi = m.last;
+  for (let i = m.first - 1; i >= 0 && (P.rows[i].t === 's' || P.rows[i].t === 'b'); i--) if (P.rows[i].t === 's') lo = i;
+  for (let i = m.last + 1; i < P.rows.length && (P.rows[i].t === 's' || P.rows[i].t === 'b'); i++) if (P.rows[i].t === 's') hi = i;
+  let f = m.first, l = m.last; const base = rowsEl.offsetTop; const sx = e.clientX, sy = e.clientY;
+  bar.classList.add('active'); document.body.classList.add('resizing-row'); hideGap(); closeMenus(0);
+  const move = ev => {
+    const i = scriptIndexAt(ev.clientY); if (i < 0) return;
+    if (mode === 'top') f = clamp(i, lo, m.last); else l = clamp(i, m.first, hi);
+    const els = rowEls(); const a = els[f], b = els[l];
+    const top = base + a.offsetTop + 7, bot = base + b.offsetTop + b.offsetHeight - 7;
+    bar.style.top = top + 'px'; bar.style.height = Math.max(8, bot - top) + 'px';
+  };
+  dragState = { kind: 'memo-bar', move };
+  const onMove = ev => { lastPointer = ev; move(ev); };
+  const onUp = () => {
+    document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp);
+    cleanupDrag();
+    if (f === m.first && l === m.last) { layoutBars(); return; }
+    commit(() => {
+      for (let i = Math.min(f, m.first); i <= Math.max(l, m.last); i++) {
+        const r = P.rows[i]; if (r.t !== 's') continue;
+        if (i >= f && i <= l) r.mcol = m.color; else if (r.mcol === m.color) r.mcol = null;
+      }
+    });
+  };
+  document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp);
+  autoScrollRAF = requestAnimationFrame(autoScroll);
 }
 function startBarDrag(run, mode, bar, e) {
   document.body.classList.add(mode === 'move' ? 'dragging-any' : 'resizing-row');
@@ -1848,7 +1931,8 @@ $('#sheetTail').addEventListener('click', () => { if (ui.sel.size) clearSel(); }
 $('#btnMergeSel').onclick = () => mergeRows(orderedSel());
 $('#btnSplitSel').onclick = () => { const ts = currentTextSel(); if (ts) splitText(ts.id, ts.s, ts.e); else toast('본문에서 분리할 부분을 마우스로 드래그해 고르세요'); };
 $('#selPopSplit').onclick = () => { const ts = currentTextSel() || ui.textSel; if (ts) splitText(ts.id, ts.s, ts.e); };
-$('#btnRaw').onclick = openRawDialog;
+$('#btnRaw').onclick = () => openRawDialog();
+$('#btnNames').onclick = openNameDialog;
 $('#btnResetCopy').onclick = () => { if (!Object.keys(P.copied).length) { toast('복사 표시가 없어요'); return; } resetCopied(); toast('복사 표시를 모두 지웠어요'); };
 $('#rawToggle').onclick = () => { ui.rawOpen = !ui.rawOpen; saveUi(); renderRaw(); scheduleBars(); };
 $('#btnNew').onclick = () => { const id = uid(); window.open(location.pathname + '?p=' + encodeURIComponent(id) + '&new=1', '_blank'); };
@@ -1889,8 +1973,10 @@ function openRawDialog(initialFile) {
   const has = P.rows.length > 0;
   const body = document.createElement('div');
   body.innerHTML = `<p>시나리오 원문 전체를 붙여넣거나, PDF·텍스트 파일을 이 창에 끌어다 놓으세요. 마침표·물음표·느낌표·말줄임표(. ? ! … ...)를 기준으로 기본 스크립트로 나눕니다. 줄바꿈만으로는 나누지 않으며, 분류는 붙이지 않습니다.</p>
-    <div class="rawfile"><button type="button" class="btn" id="rawPick">PDF·텍스트 파일 고르기</button><label><input type="checkbox" id="rawPgNum" checked> PDF의 페이지 번호 줄 빼기</label><span class="rawstat" id="rawStat"></span><input type="file" id="rawFile" accept=".pdf,.txt,application/pdf,text/plain" hidden></div>
+    <div class="rawfile"><button type="button" class="btn" id="rawPick">PDF·텍스트 파일 고르기</button><label><input type="checkbox" id="rawPgNum" checked> PDF의 쪽 번호 빼기</label><label><input type="checkbox" id="rawHdr" checked> 모든 쪽에 반복되는 머리말·꼬리말 빼기</label><span class="rawstat" id="rawStat"></span><input type="file" id="rawFile" accept=".pdf,.txt,application/pdf,text/plain" hidden></div>
     <textarea id="rawInput" spellcheck="false" placeholder="여기에 원문을 붙여넣으세요"></textarea>
+    <div class="rawnames"><div class="rn-head"><b>이름 바꾸기</b><span>원문의 kpc·탐사자 같은 단어를 정한 이름으로 바꿔요. 값을 정하고 「변환하기」를 누르면 위 칸에서 결과를 볼 수 있어요.</span></div><div class="namebox"></div>
+      <div class="rn-acts"><button type="button" class="btn accent" id="rnConvert">변환하기</button><button type="button" class="btn" id="rnUndo" disabled>변환 전으로</button><span class="rawstat" id="rnStat"></span></div></div>
     ${has ? `<div class="opts"><label><input type="radio" name="rawmode" value="append" checked> 지금 스크립트 뒤에 이어 붙이기</label><label><input type="radio" name="rawmode" value="replace"> 지금 스크립트를 모두 바꾸기</label></div>` : ''}
     <div class="note">가져온 원문은 가공 전 그대로 「원문」 칸에 보존돼요. PDF에서 가져온 글은 나누기 전에 이 칸에서 확인하고 고칠 수 있어요. 잘못 나뉜 문장은 ⋯ 메뉴의 합치기, 또는 텍스트를 드래그한 뒤 분리로 고칠 수 있어요.</div>`;
   dialog({
@@ -1911,12 +1997,23 @@ function openRawDialog(initialFile) {
         if (!f) return;
         stat.textContent = '읽는 중…';
         try {
-          const text = await readSourceFile(f, back.querySelector('#rawPgNum').checked, (n, t) => { stat.textContent = `읽는 중… ${n}/${t}쪽`; });
+          const text = await readSourceFile(f, { pageNums: back.querySelector('#rawPgNum').checked, headers: back.querySelector('#rawHdr').checked }, (n, t) => { stat.textContent = `읽는 중… ${n}/${t}쪽`; });
           ta.value = ta.value.trim() ? ta.value.replace(/\s+$/, '') + '\n\n' + text : text;
           stat.textContent = `「${f.name}」에서 ${text.length.toLocaleString()}자를 가져왔어요`;
         } catch (err) { stat.textContent = err.message || String(err); }
       };
       back.querySelector('#rawPick').onclick = () => { fi.value = ''; fi.click(); };
+      nameBox(back.querySelector('.namebox'));
+      let beforeConv = null;
+      back.querySelector('#rnConvert').onclick = () => {
+        const src = ta.value; if (!src.trim()) { back.querySelector('#rnStat').textContent = '먼저 원문을 넣어 주세요'; return; }
+        const r = convertNames(src, P.settings.names, nameOpts());
+        if (!r.count) { back.querySelector('#rnStat').textContent = '바꿀 단어를 찾지 못했어요'; return; }
+        if (beforeConv == null) beforeConv = src;
+        ta.value = r.text; back.querySelector('#rnUndo').disabled = false;
+        back.querySelector('#rnStat').textContent = `${r.count}군데를 바꿨어요. 위 칸에서 확인해 보세요`;
+      };
+      back.querySelector('#rnUndo').onclick = () => { if (beforeConv == null) return; ta.value = beforeConv; beforeConv = null; back.querySelector('#rnUndo').disabled = true; back.querySelector('#rnStat').textContent = '변환 전 원문으로 되돌렸어요'; };
       fi.onchange = () => load(fi.files[0]);
       const dlg = back.querySelector('.dlg');
       dlg.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); dlg.classList.add('dropping'); } });
@@ -1937,8 +2034,20 @@ function pdfjsLib() {
   }
   return pdfjsP;
 }
-const PAGE_NUM_RE = [/^[\s\-–—·•(\[<]*\d{1,4}[\s\-–—·•)\]>]*$/, /^\d{1,4}\s*\/\s*\d{1,4}$/, /^(p|pp|page|페이지)\.?\s*\d{1,4}$/i, /^\d{1,4}\s*(쪽|페이지|p)$/i];
-async function readSourceFile(f, dropPageNums, onProgress) {
+/* 쪽 번호 앞뒤 꾸밈: "- 3 -", "p. 3", "3 / 20", "3쪽", "Page 3" 등 */
+const PN_PRE = '(?:(?:p|pp|page|페이지)\\.?\\s*)?[\\-–—·•(\\[<|]*\\s*';
+const PN_POST = '\\s*(?:\\/\\s*\\d{1,4}|of\\s*\\d{1,4})?\\s*(?:쪽|페이지|p)?\\s*[\\-–—·•)\\]>|]*';
+const pnStrip = (text, n) => {   // 줄 맨 앞이나 맨 끝의 쪽 번호 n을 지움. 지울 게 없으면 null
+  const t = text.trim();
+  const end = new RegExp('(^|\\s)' + PN_PRE + n + PN_POST + '$', 'i');
+  const start = new RegExp('^' + PN_PRE + n + PN_POST + '(?=\\s|$)', 'i');
+  if (end.test(t)) return t.replace(end, '').trim();
+  if (start.test(t)) return t.replace(start, '').trim();
+  return null;
+};
+const PURE_PN = new RegExp('^' + PN_PRE + '(\\d{1,4})' + PN_POST + '$', 'i');
+async function readSourceFile(f, opts, onProgress) {
+  opts = opts || {}; const dropPageNums = !!opts.pageNums;
   const isPdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf';
   if (!isPdf) {
     if (/\.txt$/i.test(f.name) || (f.type || '').startsWith('text/')) return (await f.text()).replace(/\r\n?/g, '\n');
@@ -1951,14 +2060,14 @@ async function readSourceFile(f, dropPageNums, onProgress) {
   } catch (e) {
     throw new Error(e && e.name === 'PasswordException' ? '암호가 걸린 PDF라 읽을 수 없어요.' : 'PDF를 열지 못했어요. 파일이 손상됐을 수 있어요.');
   }
+  // 1) 쪽마다 줄 만들기
   const pages = [];
   for (let n = 1; n <= doc.numPages; n++) {
     onProgress && onProgress(n, doc.numPages);
     const page = await doc.getPage(n);
+    const [vx0, vy0, vx1, vy1] = page.view;
     const tc = await page.getTextContent();
-    // 같은 높이(y)의 글자 조각을 한 줄로 묶기
-    const lines = [];
-    let cur = null;
+    const lines = []; let cur = null;
     for (const it of tc.items) {
       if (typeof it.str !== 'string') continue;
       const x = it.transform[4], y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10;
@@ -1970,27 +2079,69 @@ async function readSourceFile(f, dropPageNums, onProgress) {
       if (it.hasEOL) { lines.push(cur); cur = null; }
     }
     if (cur) lines.push(cur);
-    let ls = lines.map(l => ({ y: l.y, h: l.h, text: l.text.replace(/\s+$/, '') })).filter(l => l.text.trim());
-    if (dropPageNums && ls.length) {
-      const isNum = t => PAGE_NUM_RE.some(re => re.test(t.trim()));
-      const top = ls.reduce((a, b) => (b.y > a.y ? b : a)), bottom = ls.reduce((a, b) => (b.y < a.y ? b : a));
-      ls = ls.filter(l => !((l === top || l === bottom) && isNum(l.text)));
-    }
-    // 화면상 줄바꿈은 이어 붙이고, 문단 사이(줄 간격이 넓은 곳)만 줄바꿈으로 남김
+    pages.push({ n, top: vy1, bottom: vy0, height: (vy1 - vy0) || 800, lines: lines.map(l => ({ y: l.y, h: l.h, text: l.text.replace(/\s+/g, ' ').trim() })).filter(l => l.text) });
+  }
+  // 2) 쪽 번호 찾기: 쪽의 위·아래 가장자리에 있는 짧은 줄 중, 쪽마다 1씩 커지는 숫자
+  if (dropPageNums) {
+    const edge = pg => pg.lines.filter(l => l.text.length <= 60 && ((pg.top - l.y) < pg.height * 0.14 || (l.y - pg.bottom) < pg.height * 0.14));
+    const votes = new Map();
+    pages.forEach(pg => { const seen = new Set(); edge(pg).forEach(l => (l.text.match(/\d{1,4}/g) || []).forEach(d => { const off = +d - pg.n; if (!seen.has(off) && pnStrip(l.text, +d) !== null) { seen.add(off); votes.set(off, (votes.get(off) || 0) + 1); } })); });
+    let best = null, bestV = 0; votes.forEach((v, off) => { if (v > bestV || (v === bestV && Math.abs(off) < Math.abs(best))) { best = off; bestV = v; } });
+    const enough = pages.length === 1 ? bestV >= 1 : bestV >= Math.max(2, Math.ceil(pages.length * 0.4));
+    pages.forEach(pg => {
+      const cands = edge(pg);
+      if (enough) {
+        const num = pg.n + best;
+        // 가장자리 줄 가운데 가장 바깥쪽 것부터 확인
+        const sorted = cands.slice().sort((a, b) => Math.min(pg.top - a.y, a.y - pg.bottom) - Math.min(pg.top - b.y, b.y - pg.bottom));
+        for (const l of sorted) { const r = pnStrip(l.text, num); if (r !== null) { l.text = r; l.pn = true; break; } }
+      } else if (pages.length <= 2) {
+        // 쪽이 너무 적어 규칙을 못 찾으면 숫자만 있는 가장자리 줄만 뺌
+        cands.forEach(l => { if (PURE_PN.test(l.text)) { l.text = ''; l.pn = true; } });
+      }
+      pg.lines = pg.lines.filter(l => l.text && !(l.pn && /^[\s\-–—·•()\[\]<>|]*$/.test(l.text)));
+    });
+  }
+  // 2-1) 모든 쪽 가장자리에 똑같이 반복되는 줄(시나리오 제목 같은 머리말·꼬리말) 빼기
+  if (opts.headers && pages.length >= 3) {
+    // 머리말·꼬리말 후보: 쪽 맨 위·아래에서 본문과 넓게 떨어져 있는 줄(양쪽 최대 2줄)만. 본문 첫 줄·끝 줄은 건드리지 않음
+    const edgeSet = pg => {
+      const ls = pg.lines.slice().sort((a, b) => b.y - a.y), set = new Set();
+      if (ls.length < 2) return set;
+      const gaps = []; for (let i = 1; i < ls.length; i++) gaps.push(ls[i - 1].y - ls[i].y);
+      const med = gaps.slice().sort((a, b) => a - b)[Math.floor(gaps.length / 2)] || 1;
+      for (let i = 0; i < Math.min(2, ls.length - 1); i++) { if ((pg.top - ls[i].y) > pg.height * 0.14) break; if (gaps[i] > med * 1.6) { for (let j = 0; j <= i; j++) set.add(ls[j]); break; } }
+      for (let i = ls.length - 1; i > Math.max(0, ls.length - 3); i--) { if ((ls[i].y - pg.bottom) > pg.height * 0.14) break; if (gaps[i - 1] > med * 1.6) { for (let j = i; j < ls.length; j++) set.add(ls[j]); break; } }
+      return set;
+    };
+    const inEdge = (pg, l) => pg.edge.has(l);
+    pages.forEach(pg => { pg.edge = edgeSet(pg); });
+    const key = t => t.replace(/\d+/g, '#').replace(/\s+/g, ' ').trim();
+    const cnt = new Map();
+    pages.forEach(pg => { new Set(pg.lines.filter(l => l.text.length <= 80 && inEdge(pg, l)).map(l => key(l.text))).forEach(k => cnt.set(k, (cnt.get(k) || 0) + 1)); });
+    const need = Math.max(2, Math.ceil(pages.length * 0.5));
+    const rep = new Set([...cnt].filter(([k, v]) => v >= need && k.replace(/[#\s\-–—·•()\[\]<>|\/.,]/g, '').length > 0).map(([k]) => k));
+    if (rep.size) pages.forEach(pg => { pg.lines = pg.lines.filter(l => !(inEdge(pg, l) && rep.has(key(l.text)))); });
+  }
+  // 3) 화면상 줄바꿈은 이어 붙이고, 문단 사이(줄 간격이 넓은 곳)만 줄바꿈으로 남김. 쪽이 바뀔 때도 문장이 이어지면 붙임
+  let out = '';
+  const endsSentence = t => /[.?!…][\s"'”’)\]」』〉》】）]*$/.test(t);
+  let prevEarly = false;
+  pages.forEach(pg => {
+    const ls = pg.lines;
     const gaps = []; for (let i = 1; i < ls.length; i++) gaps.push(Math.abs(ls[i - 1].y - ls[i].y));
     const med = gaps.length ? gaps.slice().sort((a, b) => a - b)[Math.floor(gaps.length / 2)] : 0;
-    let out = '';
     ls.forEach((l, i) => {
-      if (i === 0) { out = l.text.trim(); return; }
-      const gap = Math.abs(ls[i - 1].y - l.y);
-      const para = med && gap > med * 1.45;
-      out += para ? '\n' + l.text.trim() : (/\s$/.test(out) ? '' : ' ') + l.text.trim();
+      if (!out) { out = l.text; return; }
+      let para;
+      if (i === 0) para = endsSentence(out) || prevEarly;          // 쪽이 바뀐 자리 (앞 쪽이 일찍 끝났으면 문단)
+      else { const gap = Math.abs(ls[i - 1].y - l.y); para = med && gap > med * 1.3; }
+      out += para ? '\n' + l.text : ' ' + l.text;
     });
-    if (out) pages.push(out);
-  }
-  const text = pages.join('\n');
-  if (!text.trim()) throw new Error('이 PDF에서는 글자를 찾지 못했어요. 스캔한 이미지로 된 PDF일 수 있어요.');
-  return text;
+    if (ls.length) { const last = ls.reduce((m, l) => (l.y < m.y ? l : m)); prevEarly = (last.y - pg.bottom) > pg.height * 0.3; }
+  });
+  if (!out.trim()) throw new Error('이 PDF에서는 글자를 찾지 못했어요. 스캔한 이미지로 된 PDF일 수 있어요.');
+  return out;
 }
 /* 화면 아무 곳에나 PDF·텍스트 파일을 끌어다 놓으면 원문 가져오기 */
 document.addEventListener('dragover', e => { if (!document.querySelector('.dlg-back') && e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
@@ -2009,6 +2160,89 @@ function importRaw(text, mode) {
     else { P.rows = rows; P.raw = text; ui.sel.clear(); }
   });
   toast(`${parts.length}개 스크립트로 나눴어요`);
+}
+
+/* ---------------- 이름 바꾸기 (KPC·PC 등) ---------------- */
+/* 받침이 있는지: 한글은 글자로, 숫자·영문은 읽는 소리로 판단. 받침 'ㄹ'이면 'l' */
+function finalSound(name) {
+  const t = String(name).replace(/[\s"'”’)\]}」』〉》】）.,!?…~]+$/, '');
+  const ch = t.slice(-1); if (!ch) return null;
+  const c = ch.charCodeAt(0);
+  if (c >= 0xAC00 && c <= 0xD7A3) { const j = (c - 0xAC00) % 28; return j === 0 ? 'none' : j === 8 ? 'l' : 'yes'; }
+  if (/[0-9]/.test(ch)) return { 0: 'yes', 1: 'l', 3: 'yes', 6: 'yes', 7: 'l', 8: 'l' }[ch] || 'none';
+  if (/[a-z]/i.test(ch)) { const k = ch.toLowerCase(); return k === 'l' || k === 'r' ? 'l' : (k === 'm' || k === 'n') ? 'yes' : 'none'; }
+  return null;   // 알 수 없으면 조사는 그대로
+}
+/* [받침 있을 때, 받침 없을 때] — 긴 것부터 맞춤 */
+const PARTICLES = [['이었', '였'], ['이에요', '예요'], ['이라고', '라고'], ['이라는', '라는'], ['이라면', '라면'], ['이라서', '라서'], ['이라도', '라도'], ['이지만', '지만'], ['이나마', '나마'], ['이든지', '든지'], ['이든', '든'], ['이란', '란'], ['이랑', '랑'], ['이나', '나'], ['이며', '며'], ['이여', '여'], ['으로', '로'], ['은', '는'], ['을', '를'], ['과', '와'], ['아', '야'], ['이야', '야'], ['이', '가']];
+const PFORMS = [...new Set(PARTICLES.flat())].sort((a, b) => b.length - a.length);
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function convertNames(text, pairs, opt) {
+  const list = pairs.map(p => ({ from: (p.from || '').trim(), to: (p.to || '').trim() })).filter(p => p.from && p.to);
+  if (!list.length || !text) return { text, count: 0 };
+  list.sort((a, b) => b.from.length - a.from.length);
+  const re = new RegExp('(' + list.map(p => reEsc(p.from)).join('|') + ')' + (opt.particles ? '(' + PFORMS.map(reEsc).join('|') + ')?' : ''), opt.ignoreCase ? 'gi' : 'g');
+  let count = 0;
+  const out = text.replace(re, (m, w, pt) => {
+    const hit = list.find(p => opt.ignoreCase ? p.from.toLowerCase() === w.toLowerCase() : p.from === w);
+    if (!hit) return m;
+    count++;
+    if (!pt) return hit.to;
+    const fs = finalSound(hit.to);
+    if (!fs) return hit.to + pt;
+    const pair = PARTICLES.find(x => x.includes(pt));
+    let np = fs === 'none' ? pair[1] : pair[0];
+    if (pair[0] === '으로' && fs === 'l') np = '로';
+    return hit.to + np;
+  });
+  return { text: out, count };
+}
+/* 바꿀 이름 칸 (기본 2칸, 추가 가능) */
+function nameBox(box, onChange) {
+  const S = P.settings;
+  const draw = () => {
+    box.innerHTML = `<div class="nb-rows">${S.names.map((n, k) => `<div class="nb-row" data-k="${k}"><input type="text" class="nb-from" placeholder="${k === 0 ? '예: kpc' : k === 1 ? '예: 탐사자' : '찾을 단어'}" value="${esc(n.from)}" spellcheck="false"><span class="nb-arrow">→</span><input type="text" class="nb-to" placeholder="${k === 0 ? '예: 천서한' : '바꿀 이름'}" value="${esc(n.to)}" spellcheck="false">${S.names.length > 1 ? `<button type="button" class="nb-del" data-tip="이 칸 지우기">×</button>` : ''}</div>`).join('')}</div>
+      <div class="nb-opts"><button type="button" class="btn nb-add">+ 칸 추가</button><label><input type="checkbox" class="nb-part" ${S.particles ? 'checked' : ''}> 은/는·이/가 같은 조사를 이름에 맞추기</label><label><input type="checkbox" class="nb-case" ${S.nameCase ? 'checked' : ''}> 대소문자 구분 없이 찾기 (kpc = KPC)</label></div>`;
+  };
+  draw();
+  const save = () => { onChange && onChange(); touch(); };
+  box.addEventListener('input', e => {
+    const row = e.target.closest('.nb-row'); if (!row) return;
+    const n = S.names[+row.dataset.k]; if (e.target.classList.contains('nb-from')) n.from = e.target.value; else n.to = e.target.value; save();
+  });
+  box.addEventListener('change', e => {
+    if (e.target.classList.contains('nb-part')) { S.particles = e.target.checked; save(); }
+    if (e.target.classList.contains('nb-case')) { S.nameCase = e.target.checked; save(); }
+  });
+  box.addEventListener('click', e => {
+    if (e.target.closest('.nb-add')) { S.names.push({ from: '', to: '' }); draw(); save(); box.querySelector('.nb-row:last-child .nb-from').focus(); }
+    const del = e.target.closest('.nb-del'); if (del) { S.names.splice(+del.closest('.nb-row').dataset.k, 1); draw(); save(); }
+  });
+  box.addEventListener('keydown', e => e.stopPropagation());
+}
+const nameOpts = () => ({ particles: P.settings.particles, ignoreCase: P.settings.nameCase });
+/* 편집 중인 시나리오 전체에 이름 바꾸기 (나중에 이름을 바꿀 때) */
+function openNameDialog() {
+  syncAll();
+  const body = document.createElement('div');
+  body.innerHTML = `<p>스크립트·메모·진행 요소·목차 구분선에서 단어를 찾아 바꿔요. 예전에 바꾼 이름을 다시 다른 이름으로 바꿀 때도 쓸 수 있어요. 실행 취소(Ctrl+Z)로 되돌릴 수 있어요.</p><div class="namebox"></div><div class="nb-preview" id="nbPrev"></div>`;
+  const prev = () => {
+    let n = 0; const ex = [];
+    P.rows.forEach(r => ['text', 'memo', 'title', 'note'].forEach(f => { if (typeof r[f] === 'string' && r[f]) { const c = convertNames(r[f], P.settings.names, nameOpts()); n += c.count; if (c.count && ex.length < 3 && f === 'text') ex.push(c.text); } }));
+    body.querySelector('#nbPrev').innerHTML = n ? `바꿀 곳 ${n}군데${ex.length ? ' · 예: ' + ex.map(x => `「${esc(x.slice(0, 60))}」`).join(' ') : ''}` : '바꿀 곳이 없어요.';
+  };
+  nameBox(body.querySelector('.namebox'), prev); prev();
+  dialog({
+    title: '이름 바꾸기', body, wide: true,
+    buttons: [{ label: '닫기', value: null }, {
+      label: '바꾸기', cls: 'primary', value: 'ok', check: () => {
+        let n = 0;
+        commit(() => P.rows.forEach(r => ['text', 'memo', 'title', 'note'].forEach(f => { if (typeof r[f] === 'string' && r[f]) { const c = convertNames(r[f], P.settings.names, nameOpts()); if (c.count) { r[f] = c.text; n += c.count; } } })));
+        toast(n ? `${n}군데를 바꿨어요 · Ctrl+Z로 되돌리기` : '바꿀 곳이 없어요');
+        return true;
+      }
+    }],
+  });
 }
 
 /* ---------------- 저장 · 내보내기 / 불러오기 ---------------- */
@@ -2249,7 +2483,7 @@ async function boot() {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
 // 테스트·진단용 (데이터는 밖으로 보내지 않음)
-window.__gmw = { get P() { return P; }, splitSentences, get RUNS() { return RUNS; }, saveNow, get H() { return H; }, ui };
+window.__gmw = { get P() { return P; }, splitSentences, convertNames, get RUNS() { return RUNS; }, saveNow, get H() { return H; }, ui };
 boot();
 })();
 </script>

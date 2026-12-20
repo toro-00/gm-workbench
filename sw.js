@@ -1,5 +1,5 @@
 // 스크립트 편집기 — 오프라인 사용을 위한 캐시 (네트워크 우선, 실패 시 캐시)
-const CACHE = 'gmw-v2';
+const CACHE = 'gmw-v3';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
