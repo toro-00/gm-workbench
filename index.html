@@ -149,13 +149,14 @@ html[data-theme="dark"] .r20[aria-checked="true"] .r20-on{color:#1c1916}
 .titlebox{padding:6px 4px 14px}
 .title,.subtitle{outline:0;border-radius:4px;white-space:pre-wrap;word-break:break-word}
 .title{font-family:var(--font-serif);font-weight:700;font-size:34px;line-height:1.25;letter-spacing:-.01em}
-.subtitle{font-size:15px;color:var(--ink2);margin-top:6px}
+.subtitle{font-size:15px;color:var(--faint);margin-top:6px}
 .titlebox[data-size="s"] .title{font-size:26px}
 .titlebox[data-size="l"] .title{font-size:44px}
 .titlebox[data-size="s"] .subtitle{font-size:13px}
 .titlebox[data-size="l"] .subtitle{font-size:17px}
 .titlebox[data-align="center"]{text-align:center}
 .title:empty:before,.subtitle:empty:before{content:attr(data-ph);color:var(--faint)}
+.subtitle:empty:before{opacity:.75}
 .title:focus,.subtitle:focus{background:var(--hover)}
 
 /* raw panel */
@@ -219,35 +220,53 @@ html[data-theme="dark"] .desc.custom{background:rgba(120,160,210,.16);color:#9cc
 
 /* progress row */
 .row.prog{grid-template-columns:var(--copyw) minmax(0,1fr)}
-.row.prog .c-prog{padding:7px 12px 7px var(--pind,10px);min-width:0}
-.pbox{--pc:#7a5ea8;position:relative;display:flex;gap:10px;align-items:flex-start;border:1px solid color-mix(in srgb,var(--pc) 45%,transparent);border-left:4px solid var(--pc);background:color-mix(in srgb,var(--pc) 11%,var(--surface));border-radius:6px;padding:7px 8px 7px 10px}
-.pbox .pic{flex:none;width:26px;height:26px;border-radius:6px;background:var(--pc);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0}
-.pbox .pic svg{width:16px;height:16px}
+.row.prog .c-prog,.row.hd .c-div{padding:3px 12px 3px var(--pind,10px);min-width:0}
+.row.prog{min-height:0}
+.pbox{--pc:#7a5ea8;position:relative;display:flex;gap:7px;align-items:flex-start;background:var(--pc);color:#fff;border-radius:4px;padding:2px 4px 2px 4px}
+.pbox .pic{flex:none;width:22px;height:22px;border-radius:4px;background:rgba(255,255,255,.16);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0}
+.pbox .pic:hover{background:rgba(255,255,255,.3)}
+.pbox .pic svg{width:14px;height:14px}
 .pbody{flex:1;min-width:0}
-.phead{display:flex;align-items:baseline;gap:8px;min-height:26px}
-.ptype{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--pc);line-height:26px}
-html[data-theme="dark"] .ptype{color:color-mix(in srgb,var(--pc) 70%,#fff)}
-.ptitle{flex:1;min-width:0;outline:0;font-weight:600;line-height:26px;white-space:pre-wrap;word-break:break-word}
-.ptitle:empty:before{content:"제목";color:var(--faint);font-weight:400}
-.pnote{outline:0;white-space:pre-wrap;word-break:break-word;color:var(--ink2);font-size:.94em;line-height:1.6;padding:2px 0 2px}
-.pnote:empty:before{content:"설명 (선택)";color:var(--faint)}
-.pbox.collapsed .pnote,.pbox.collapsed .pextra{display:none}
-.pextra{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
-.pchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);border-radius:12px;padding:1px 8px;color:var(--ink2);text-decoration:none;max-width:280px;cursor:pointer;background:transparent}
+.phead{display:flex;align-items:center;gap:8px;min-height:22px;flex-wrap:wrap}
+.ptype{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.78);line-height:22px}
+.ptitle{flex:1;min-width:4em;outline:0;font-weight:600;line-height:22px;white-space:pre-wrap;word-break:break-word;color:#fff;font-size:.95em}
+.ptitle:empty:before{content:"제목";color:rgba(255,255,255,.55);font-weight:400}
+.pnote{outline:0;white-space:pre-wrap;word-break:break-word;color:rgba(255,255,255,.92);font-size:.9em;line-height:1.55;padding:0 0 3px}
+.pnote:empty:before{content:"설명을 입력하세요";color:rgba(255,255,255,.55)}
+.pchip{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:0 7px;color:#fff;text-decoration:none;max-width:240px;cursor:pointer;background:transparent;line-height:18px}
 .pchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pchip svg{width:13px;height:13px}
-.pchip:hover{background:color-mix(in srgb,var(--pc) 14%,transparent)}
-.pctl{flex:none;display:flex;align-items:center;gap:2px}
-.pctl .pc-btn{width:24px;height:24px;border:0;background:transparent;border-radius:5px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.pctl .pc-btn:hover{background:var(--hover);color:var(--ink)}
-.pctl .pc-btn svg{width:15px;height:15px;transition:transform .15s}
-.pbox.collapsed .pc-fold svg{transform:rotate(-90deg)}
+.pchip svg{width:12px;height:12px}
+.pchip:hover{background:rgba(255,255,255,.16)}
+.pbox .more{color:rgba(255,255,255,.85);height:22px}
+.pbox .more:hover,.pbox .more.open{background:rgba(255,255,255,.18);color:#fff}
+.row.prog:not(:hover) .pbox .more:not(.open){opacity:.7}
+
+/* 목차 구분선 */
+.row.hd{grid-template-columns:var(--copyw) minmax(0,1fr)}
+.dv{display:flex;align-items:center;gap:12px;min-height:30px}
+.dvt{flex:none;max-width:70%;outline:0;font-family:var(--font-serif);font-weight:700;font-size:1.05em;color:var(--ink);white-space:pre-wrap;word-break:break-word;cursor:text}
+.dvt:empty:before{content:"목차 제목";color:var(--faint);font-weight:400}
+.dvl{flex:1;height:0;border-top:1.5px solid var(--ink);opacity:.45}
+
+/* 공백 높이 조절 손잡이 */
+.row>.bgrip{position:absolute;z-index:3;left:10px;bottom:-4px;width:24px;height:8px;border-radius:4px;cursor:ns-resize;display:none;background:var(--line-strong);opacity:.55}
+.row.blank:hover .bgrip,.bgrip:hover{display:block}
+.bgrip:hover{opacity:.9}
+
+/* 메모 색 · 메모 메뉴 */
+.c-memo.colored{padding-left:22px}
+.c-memo.colored:before{content:"";position:absolute;left:9px;top:11px;bottom:11px;width:3px;border-radius:2px;background:var(--mcol)}
+.c-memo.colored .m{color:var(--ink2)}
+.mmore{position:absolute;top:8px;right:6px;width:24px;height:22px;border:0;background:transparent;border-radius:5px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;font-size:15px;line-height:1;opacity:0}
+.row:hover .mmore,.mmore.open{opacity:.7}
+.mmore:hover,.mmore.open{opacity:1;background:var(--hover);color:var(--ink)}
+.c-memo{padding-right:32px}
 
 /* hit zones on row edges for dragging/selecting */
 .row .grab{position:absolute;inset:0;z-index:0}
 .row>*{position:relative;z-index:1}
-.c-copy,.c-text,.c-prog{pointer-events:none}
-.c-copy>*,.c-text>*,.c-prog>*{pointer-events:auto}
+.c-copy,.c-text,.c-prog,.c-div{pointer-events:none}
+.c-copy>*,.c-text>*,.c-prog>*,.c-div>*{pointer-events:auto}
 .row.blank .c-text{pointer-events:none}
 .row:not(.blank) .tx{pointer-events:auto}
 
@@ -276,10 +295,11 @@ html[data-theme="dark"] .ptype{color:color-mix(in srgb,var(--pc) 70%,#fff)}
 .drag-ghost{position:fixed;z-index:200;pointer-events:none;display:none;padding:4px 10px;border-radius:12px;background:var(--head-bg);color:var(--head-ink);font-size:12px;box-shadow:var(--shadow);white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
 
 /* + between rows */
-.gap-plus{position:absolute;z-index:25;display:none;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font-size:15px;line-height:16px;text-align:center;padding:0;cursor:pointer;font-weight:600}
+.gap-plus{position:absolute;z-index:26;display:none;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:0;background:var(--head-bg);color:var(--head-ink);font-size:20px;line-height:28px;text-align:center;padding:0;cursor:pointer;font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .gap-plus.on{display:block}
-.gap-plus:hover{background:var(--ink);color:var(--surface)}
-.gap-plus-line{position:absolute;height:0;border-top:1.5px solid var(--ink);opacity:.35;pointer-events:none;z-index:24}
+.gap-plus:hover{filter:brightness(1.25)}
+.gap-line{position:absolute;z-index:25;display:none;height:0;border-top:2px solid var(--head-bg);opacity:.55;pointer-events:none;margin-top:-1px}
+.gap-line.on{display:block}
 
 /* memo resizer */
 .memo-resizer{position:absolute;top:0;bottom:0;width:10px;margin-left:-5px;cursor:col-resize;z-index:22}
@@ -332,6 +352,11 @@ html[data-theme="dark"] .ptype{color:color-mix(in srgb,var(--pc) 70%,#fff)}
 .dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .dlg textarea{width:100%;height:min(56vh,520px);resize:vertical;border:1px solid var(--line);border-radius:6px;background:var(--surface2);color:var(--ink);padding:12px;font:13.5px/1.65 var(--font-ui);outline:0}
 .dlg textarea:focus{border-color:var(--accent)}
+.rawfile{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:13px;flex-wrap:wrap}
+.rawstat{color:var(--muted);font-size:12.5px}
+.dlg.dropping{outline:3px dashed var(--accent);outline-offset:-8px}
+.row.hd .dv{pointer-events:none}
+.row.hd .dv>.dvt,.row.hd .dv>.more{pointer-events:auto}
 .dlg .opts{display:flex;gap:16px;margin-top:10px;font-size:13px;flex-wrap:wrap}
 .dlg .choice{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .dlg .choice button{text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:10px 14px;cursor:pointer}
@@ -426,16 +451,11 @@ body.resizing-row,body.resizing-row *{cursor:ns-resize!important;user-select:non
         <button class="sb" id="searchNext" data-tip="다음 결과" aria-label="다음"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
         <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
       </label>
-      <div class="seg">
-        <button class="tb2" id="btnAddScript" data-tip="선택한 스크립트 다음(없으면 맨 아래)에 새 스크립트"><span class="plus">+</span> 새 스크립트</button>
-        <button class="tb2" id="btnAddBlank" data-tip="선택한 스크립트 다음(없으면 맨 아래)에 공백"><span class="plus">+</span> 공백</button>
-      </div>
       <div class="seg selseg">
         <span class="sel-label" id="selLabel">선택 0</span>
         <button class="tb2" id="btnDelSel" data-tip="선택한 행 삭제 (Delete)">삭제</button>
         <button class="tb2" id="btnMergeSel" data-tip="선택한 스크립트를 하나로 합치기">합치기</button>
         <button class="tb2" id="btnSplitSel" data-tip="본문에서 드래그해 고른 부분을 별도 스크립트로 분리">분리</button>
-        <button class="tb2" id="btnClearSel" data-tip="선택 해제 (Esc)">선택 해제</button>
       </div>
       <div class="toolbar-right">
         <button class="tb2" id="btnRaw" data-tip="원문을 붙여넣어 스크립트로 분리">원문 가져오기</button>
@@ -453,7 +473,7 @@ body.resizing-row,body.resizing-row *{cursor:ns-resize!important;user-select:non
     <main class="main" id="main">
       <section class="titlebox" id="titlebox">
         <div class="title" id="titleEl" contenteditable="plaintext-only" spellcheck="false" data-ph="새 시나리오"></div>
-        <div class="subtitle" id="subtitleEl" contenteditable="plaintext-only" spellcheck="false" data-ph="부제목 · 날짜 · 작가 · 캐릭터"></div>
+        <div class="subtitle" id="subtitleEl" contenteditable="plaintext-only" spellcheck="false" data-ph="부제목 · 날짜"></div>
       </section>
 
       <section class="rawpanel" id="rawPanel">
@@ -470,7 +490,8 @@ body.resizing-row,body.resizing-row *{cursor:ns-resize!important;user-select:non
         <div class="bars" id="bars"></div>
         <div class="memo-resizer" id="memoResizer" data-tip="드래그해 메모 너비 조절"></div>
         <div class="drop-ind" id="dropInd"></div>
-        <button class="gap-plus" id="gapPlus" data-tip="여기에 새 스크립트" aria-label="새 스크립트 삽입">+</button>
+        <div class="gap-line" id="gapLine"></div>
+        <button class="gap-plus" id="gapPlus" data-tip="여기에 넣기 (스크립트 · 공백 · 목차 구분선 · 진행 요소)" aria-label="여기에 넣기">+</button>
         <div class="sheet-tail" id="sheetTail"></div>
       </section>
     </main>
@@ -517,6 +538,7 @@ const ICO = {
   uncopy: svg('<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9M3 3l18 18"/>'),
   sub: svg('<path d="M6 4v10a3 3 0 0 0 3 3h9M15 14l3 3-3 3"/>'),
   indent: svg('<path d="M4 6h16M10 12h10M10 18h10M4 10l3 2-3 2"/>'),
+  toc: svg('<path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="1.5"/>'),
   eye: svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
 };
 /* 진행 요소 아이콘 */
@@ -550,13 +572,12 @@ const PALETTE = [
 
 /* ---------------- 데이터 모델 ---------------- */
 function defaultCats() {
-  const res = uid();
   return [
-    { id: res, name: '판정 결과', color: '#d9893a', parent: null, indent: 0, showName: false },
-    { id: uid(), name: '판정 성공', color: '#5c9a48', parent: res, indent: 0, showName: false },
-    { id: uid(), name: '판정 실패', color: '#c0453a', parent: res, indent: 0, showName: false },
-    { id: uid(), name: 'KPC 대사', color: '#3f7aa6', parent: null, indent: 0, showName: false },
-    { id: uid(), name: 'NPC 대사', color: '#a8558f', parent: null, indent: 0, showName: false },
+    { id: uid(), name: '판정 결과', color: '#d9893a', indent: 0, showName: false },
+    { id: uid(), name: '판정 성공', color: '#5c9a48', indent: 0, showName: false },
+    { id: uid(), name: '판정 실패', color: '#c0453a', indent: 0, showName: false },
+    { id: uid(), name: 'KPC 대사', color: '#3f7aa6', indent: 0, showName: false },
+    { id: uid(), name: 'NPC 대사', color: '#a8558f', indent: 0, showName: false },
   ];
 }
 function defaultPtypes() {
@@ -564,14 +585,11 @@ function defaultPtypes() {
     { id: uid(), name: 'BGM', color: '#7a5bb0', icon: 'music' },
     { id: uid(), name: '맵', color: '#3f7aa6', icon: 'map' },
     { id: uid(), name: '핸드아웃', color: '#a8733a', icon: 'doc' },
-    { id: uid(), name: '휴식', color: '#5c8a55', icon: 'coffee' },
-    { id: uid(), name: '장면 전환', color: '#5b6575', icon: 'scene' },
-    { id: uid(), name: '전투', color: '#b5503f', icon: 'sword' },
   ];
 }
 function newProject(id) {
   return {
-    format: 'gmw', v: 1, id: id || uid(),
+    format: 'gmw', v: 2, id: id || uid(),
     meta: { title: '', subtitle: '', align: 'left', size: 'm' },
     raw: '',
     rows: [],
@@ -582,28 +600,42 @@ function newProject(id) {
     createdAt: Date.now(),
   };
 }
+const OLD_EXTRA_TYPES = { '휴식': 'coffee', '장면 전환': 'scene', '전투': 'sword' };
 function normalizeProject(p, keepId) {
   const d = newProject(keepId || p.id);
   const out = Object.assign(d, p);
-  out.format = 'gmw'; out.v = 1;
+  const oldV = +p.v || 1;
+  out.format = 'gmw'; out.v = 2;
   if (keepId) out.id = keepId;
   out.meta = Object.assign(newProject().meta, p.meta || {});
   out.settings = Object.assign(newProject().settings, p.settings || {});
   if (!['white', 'dark'].includes(out.settings.theme)) out.settings.theme = 'white';
   out.raw = typeof p.raw === 'string' ? p.raw : '';
-  out.cats = Array.isArray(p.cats) ? p.cats.filter(c => c && c.id).map(c => ({ id: String(c.id), name: String(c.name ?? '분류'), color: c.color || '#8b6b4f', parent: c.parent || null, indent: +c.indent || 0, showName: !!c.showName })) : defaultCats();
+  const srcCats = Array.isArray(p.cats) ? p.cats.filter(c => c && c.id) : null;
+  // 예전 버전(상위/하위 분류)에서 넘어온 경우: 상위 분류도 함께 지정된 것으로 바꿈
+  const oldParent = new Map((srcCats || []).map(c => [String(c.id), c.parent ? String(c.parent) : null]));
+  const oldChain = id => { const out2 = []; const seen = new Set(); let q = id; while (q && oldParent.has(q) && !seen.has(q)) { out2.unshift(q); seen.add(q); q = oldParent.get(q); } return out2; };
+  out.cats = srcCats ? srcCats.map(c => ({ id: String(c.id), name: String(c.name ?? '분류'), color: c.color || '#8b6b4f', indent: +c.indent || 0, showName: !!c.showName })) : defaultCats();
   const catIds = new Set(out.cats.map(c => c.id));
-  out.cats.forEach(c => { if (c.parent && !catIds.has(c.parent)) c.parent = null; });
-  // 순환 방지
-  out.cats.forEach(c => { const seen = new Set([c.id]); let q = c.parent; while (q) { if (seen.has(q)) { c.parent = null; break; } seen.add(q); q = (out.cats.find(x => x.id === q) || {}).parent; } });
-  out.ptypes = Array.isArray(p.ptypes) && p.ptypes.length ? p.ptypes.filter(t => t && t.id).map(t => ({ id: String(t.id), name: String(t.name ?? '진행'), color: t.color || '#7a5bb0', icon: PICONS[t.icon] ? t.icon : 'flag' })) : defaultPtypes();
+  const catColorOf = id => (out.cats.find(c => c.id === id) || {}).color || null;
+  let ptypes = Array.isArray(p.ptypes) && p.ptypes.length ? p.ptypes.filter(t => t && t.id).map(t => ({ id: String(t.id), name: String(t.name ?? '진행'), color: t.color || '#7a5bb0', icon: PICONS[t.icon] ? t.icon : 'flag' })) : defaultPtypes();
+  const usedPt = new Set((p.rows || []).filter(r => r && r.t === 'p').map(r => String(r.pt)));
+  if (oldV < 2) ptypes = ptypes.filter(t => !(OLD_EXTRA_TYPES[t.name] === t.icon && !usedPt.has(t.id))) ;
+  if (!ptypes.length) ptypes = defaultPtypes();
+  out.ptypes = ptypes;
   const ptIds = new Set(out.ptypes.map(t => t.id));
   const seenRow = new Set();
+  const hex = v => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) ? v.toLowerCase() : null;
   out.rows = (Array.isArray(p.rows) ? p.rows : []).filter(r => r && typeof r === 'object').map(r => {
     let id = String(r.id || uid()); if (seenRow.has(id)) id = uid(); seenRow.add(id);
-    if (r.t === 'b') return { id, t: 'b' };
-    if (r.t === 'p') return { id, t: 'p', pt: ptIds.has(r.pt) ? r.pt : out.ptypes[0].id, title: String(r.title ?? ''), note: String(r.note ?? ''), link: String(r.link ?? ''), att: r.att || null, color: r.color || null, icon: PICONS[r.icon] ? r.icon : null, fold: !!r.fold };
-    return { id, t: 's', text: String(r.text ?? ''), memo: String(r.memo ?? ''), cat: catIds.has(r.cat) ? r.cat : null, mc: catIds.has(r.mc) ? r.mc : null, dx: !!r.dx, dc: (typeof r.dc === 'string' && r.dc.trim()) ? r.dc : null };
+    if (r.t === 'b') return { id, t: 'b', h: (+r.h >= 8 && +r.h <= 600) ? Math.round(+r.h) : null };
+    if (r.t === 'h') return { id, t: 'h', title: String(r.title ?? '') };
+    if (r.t === 'p') return { id, t: 'p', pt: ptIds.has(r.pt) ? r.pt : out.ptypes[0].id, title: String(r.title ?? ''), note: String(r.note ?? ''), link: String(r.link ?? ''), att: r.att || null, color: hex(r.color), icon: PICONS[r.icon] ? r.icon : null };
+    let cats = Array.isArray(r.cats) ? r.cats.map(String) : (r.cat ? oldChain(String(r.cat)) : []);
+    cats = [...new Set(cats.filter(c => catIds.has(c)))];
+    let mcol = hex(r.mcol);
+    if (!mcol && r.mc && catIds.has(String(r.mc))) mcol = catColorOf(String(r.mc));
+    return { id, t: 's', text: String(r.text ?? ''), memo: String(r.memo ?? ''), cats, mcol, dx: !!r.dx, dc: (typeof r.dc === 'string' && r.dc.trim()) ? r.dc : null };
   });
   out.copied = (p.copied && typeof p.copied === 'object') ? p.copied : {};
   return out;
@@ -616,60 +648,49 @@ const ui = {
   sel: new Set(), anchor: null,
   search: { q: '', hits: [], cur: -1 },
   sideOpen: false, sideW: 280, rawOpen: false,
-  textSel: null,
+  textSel: null, noteOpen: null,
 };
 const H = { undo: [], redo: [], max: 150 };   // 실행 취소 기록 상한
 
-/* ---------------- 파생 정보: 분류 계층 ---------------- */
+/* ---------------- 파생 정보: 분류 막대 ---------------- */
+/* 분류에는 상위/하위 구분이 없음. 범위가 다른 범위를 감싸면 바깥 열(lane), 안쪽 범위는 안쪽 열에 그림 */
 let CAT = new Map();
 function rebuildCatMap() { CAT = new Map(P.cats.map(c => [c.id, c])); }
-function chain(catId) { // [root ... cat]
-  const out = []; let c = CAT.get(catId); const seen = new Set();
-  while (c && !seen.has(c.id)) { out.unshift(c.id); seen.add(c.id); c = c.parent ? CAT.get(c.parent) : null; }
-  return out;
-}
-const depthOf = id => id ? chain(id).length - 1 : -1;
-const ancAt = (catId, d) => catId ? (chain(catId)[d] || null) : null;
-function commonCat(a, b) {
-  if (!a || !b) return null;
-  const ca = chain(a), cb = chain(b); let r = null;
-  for (let i = 0; i < Math.min(ca.length, cb.length); i++) { if (ca[i] === cb[i]) r = ca[i]; else break; }
-  return r;
-}
-function catsInTreeOrder() {
-  const out = [];
-  const walk = (pid, d) => P.cats.filter(c => (c.parent || null) === pid).forEach(c => { out.push({ c, d }); walk(c.id, d + 1); });
-  walk(null, 0);
-  return out;
-}
-/* 연속 구간(run) 계산: 깊이(lane)별로 같은 분류가 이어지는 스크립트 묶음 */
+const catIdx = id => P.cats.findIndex(c => c.id === id);
 let RUNS = [];      // {cat, d, first, last}  (first/last = 전체 행 인덱스, 스크립트 행)
-let COVER = [];     // 행별로 덮고 있는 가장 깊은 lane (-1 = 없음)
-let MAXD = 0;
+let COVER = [];     // 행별로 덮고 있는 가장 안쪽 lane (-1 = 없음)
 function computeRuns() {
   rebuildCatMap();
   const rows = P.rows;
-  MAXD = 0;
-  rows.forEach(r => { if (r.t === 's' && r.cat) MAXD = Math.max(MAXD, depthOf(r.cat)); });
   RUNS = []; COVER = rows.map(() => -1);
-  for (let d = 0; d <= MAXD; d++) {
+  for (const c of P.cats) {
     let cur = null;
     rows.forEach((r, i) => {
-      if (r.t !== 's') return;               // 공백/진행 요소는 막대가 그대로 통과
-      const a = ancAt(r.cat, d);
-      if (a && cur && cur.cat === a) cur.last = i;
-      else { if (cur) RUNS.push(cur); cur = a ? { cat: a, d, first: i, last: i } : null; }
+      if (r.t !== 's') return;               // 공백/진행 요소/구분선은 막대가 그대로 통과
+      if (r.cats.includes(c.id)) { if (cur) cur.last = i; else cur = { cat: c.id, d: 0, first: i, last: i }; }
+      else if (cur) { RUNS.push(cur); cur = null; }
     });
     if (cur) RUNS.push(cur);
   }
+  RUNS.sort((a, b) => a.first - b.first || b.last - a.last || catIdx(a.cat) - catIdx(b.cat));
+  const placed = [];
+  for (const r of RUNS) {
+    const used = new Set(placed.filter(o => o.first <= r.last && o.last >= r.first).map(o => o.d));
+    let d = 0; while (used.has(d)) d++;
+    r.d = d; placed.push(r);
+  }
   RUNS.forEach(run => { for (let i = run.first; i <= run.last; i++) COVER[i] = Math.max(COVER[i], run.d); });
 }
+function runAt(catId, i) { return RUNS.find(r => r.cat === catId && r.first <= i && r.last >= i) || null; }
+/* 끼워 넣을 자리의 분류: 위·아래 스크립트가 함께 가진 분류 */
 function contextAt(rows, start, end) {
   let above = null, below = null;
   for (let i = start - 1; i >= 0; i--) if (rows[i].t === 's') { above = rows[i]; break; }
   for (let i = end; i < rows.length; i++) if (rows[i].t === 's') { below = rows[i]; break; }
-  return commonCat(above && above.cat, below && below.cat);
+  if (!above || !below) return [];
+  return above.cats.filter(c => below.cats.includes(c));
 }
+const ctxDepth = cats => cats.length ? Math.max(...cats.map(c => { const r = RUNS.find(x => x.cat === c); return r ? r.d : 0; })) : -1;
 const idx = id => P.rows.findIndex(r => r.id === id);
 const rowById = id => P.rows.find(r => r.id === id);
 const orderedSel = () => P.rows.filter(r => ui.sel.has(r.id)).map(r => r.id);
@@ -768,51 +789,46 @@ function emergencySave() {
 
 /* ---------------- 렌더링 ---------------- */
 const rowsEl = $('#rows'), barsEl = $('#bars'), sheet = $('#sheet');
-function catColor(id) { const c = CAT.get(id); return c ? c.color : '#999'; }
 function rowIndentPx(r, i) {
   const lw = 12;
-  if (r.t === 's') { const d = depthOf(r.cat); const c = CAT.get(r.cat); return 10 + (d + 1) * lw + (c ? (+c.indent || 0) : 0); }
-  return 10 + (COVER[i] + 1) * lw;
+  let extra = 0;
+  if (r.t === 's') r.cats.forEach(c => { const cc = CAT.get(c); if (cc) extra = Math.max(extra, +cc.indent || 0); });
+  return 10 + (COVER[i] + 1) * lw + extra;
 }
 function descFor(r) { return r.dc != null ? r.dc : P.settings.desc; }
 function rowHTML(r, i) {
   const sel = ui.sel.has(r.id) ? ' selected' : '';
   if (r.t === 'b') {
-    return `<div class="row blank${sel}" data-id="${r.id}"><div class="grab"></div><div class="c-copy"></div><div class="c-text"><button class="more" data-act="menu" data-tip="행 메뉴" aria-label="행 메뉴">⋯</button></div><div class="c-memo"></div></div>`;
+    return `<div class="row blank${sel}" data-id="${r.id}"${r.h ? ` style="height:${r.h}px;min-height:${r.h}px"` : ''}><div class="grab"></div><div class="c-copy"></div><div class="c-text"><button class="more" data-act="menu" data-tip="행 메뉴" aria-label="행 메뉴">⋯</button></div><div class="c-memo"></div><span class="bgrip" data-tip="끌어서 공백 높이 조절"></span></div>`;
+  }
+  if (r.t === 'h') {
+    return `<div class="row hd${sel}" data-id="${r.id}"><div class="grab"></div><div class="c-copy"></div><div class="c-div" style="--pind:${rowIndentPx(r, i)}px"><div class="dv"><span class="dvt" contenteditable="plaintext-only" spellcheck="false" data-f="title">${edv(r.title)}</span><span class="dvl"></span><button class="more" data-act="menu" data-tip="구분선 메뉴" aria-label="메뉴">⋯</button></div></div></div>`;
   }
   if (r.t === 'p') {
     const pt = P.ptypes.find(t => t.id === r.pt) || P.ptypes[0];
     const color = r.color || pt.color, icon = r.icon || pt.icon;
     const att = r.att && ATT[r.att];
+    const showNote = !!r.note || ui.noteOpen === r.id;
     const extra = (r.link ? `<a class="pchip" data-act="plink" data-tip="${esc(r.link)}">${ICO.link}<span>${esc(shortUrl(r.link))}</span></a>` : '') +
       (att ? `<button class="pchip" data-act="patt" data-tip="${esc(att.name)}">${ICO.clip}<span>${esc(att.name)}</span></button>` : '');
     return `<div class="row prog${sel}" data-id="${r.id}"><div class="grab"></div><div class="c-copy"></div><div class="c-prog" style="--pind:${rowIndentPx(r, i)}px">` +
-      `<div class="pbox${r.fold ? ' collapsed' : ''}" style="--pc:${esc(color)}"><button class="pic" data-act="picon" data-tip="아이콘 변경">${picon(icon)}</button>` +
-      `<div class="pbody"><div class="phead"><span class="ptype">${esc(pt.name)}</span><div class="ptitle" contenteditable="plaintext-only" spellcheck="false" data-f="title">${edv(r.title)}</div></div>` +
-      `<div class="pnote" contenteditable="plaintext-only" spellcheck="false" data-f="note">${edv(r.note)}</div>${extra ? `<div class="pextra">${extra}</div>` : ''}</div>` +
-      `<div class="pctl"><button class="pc-btn pc-fold" data-act="pfold" data-tip="${r.fold ? '펼치기' : '접기'}">${ICO.chev}</button><button class="more" data-act="menu" data-tip="진행 요소 메뉴" aria-label="메뉴">⋯</button></div></div></div></div>`;
+      `<div class="pbox" style="--pc:${esc(color)}"><button class="pic" data-act="picon" data-tip="아이콘 변경">${picon(icon)}</button>` +
+      `<div class="pbody"><div class="phead"><span class="ptype">${esc(pt.name)}</span><div class="ptitle" contenteditable="plaintext-only" spellcheck="false" data-f="title">${edv(r.title)}</div>${extra}</div>` +
+      (showNote ? `<div class="pnote" contenteditable="plaintext-only" spellcheck="false" data-f="note">${edv(r.note)}</div>` : '') + `</div>` +
+      `<button class="more" data-act="menu" data-tip="진행 요소 메뉴" aria-label="메뉴">⋯</button></div></div></div>`;
   }
-  const c = CAT.get(r.cat);
   // 이름 표시: 해당 분류 구간의 첫 행에만
   let label = '';
-  if (r.cat) {
-    chain(r.cat).forEach((cid, d) => {
-      const cc = CAT.get(cid);
-      if (cc && cc.showName && RUNS.some(run => run.d === d && run.cat === cid && run.first === i)) label += `<span class="cat-name" style="background:${esc(cc.color)}">${esc(cc.name)}</span>`;
-    });
-  }
+  RUNS.forEach(run => { if (run.first === i) { const cc = CAT.get(run.cat); if (cc && cc.showName) label += `<span class="cat-name" style="background:${esc(cc.color)}">${esc(cc.name)}</span>`; } });
   let desc = '';
-  if (P.settings.roll20) {
-    desc = r.dx ? ''
-      : `<span class="desc${r.dc != null ? ' custom' : ''}" contenteditable="false" data-act="desc" data-tip="/desc 수정 · 제외">${esc(descFor(r))}</span>`;
-  }
+  if (P.settings.roll20 && !r.dx) desc = `<span class="desc${r.dc != null ? ' custom' : ''}" contenteditable="false" data-act="desc" data-tip="/desc 수정 · 제외">${esc(descFor(r))}</span>`;
   const copied = P.copied[r.id] ? ' copied' : '';
-  const mc = r.mc && CAT.get(r.mc) ? `<i class="memo-mark" style="background:${esc(catColor(r.mc))}"></i>` : '';
+  const mc = r.mcol ? ` style="--mcol:${esc(r.mcol)}"` : '';
   return `<div class="row s${sel}" data-id="${r.id}"><div class="grab"></div>` +
-    `<div class="c-copy"><button class="copy${copied}" data-act="copy" data-tip="${copied ? '복사됨 · 다시 누르면 다시 복사' : '복사'}" aria-label="복사">${ICO.copy}</button></div>` +
+    `<div class="c-copy"><button class="copy${copied}" data-act="copy" data-tip="${copied ? '복사됨 · 다시 누르면 표시 해제' : '복사'}" aria-label="복사">${ICO.copy}</button></div>` +
     `<div class="c-text" style="--ind:${rowIndentPx(r, i)}px"><div class="tx">${label}${desc}<span class="t" contenteditable="plaintext-only" spellcheck="false" data-f="text">${edv(r.text)}</span></div>` +
-    `<button class="more" data-act="menu" data-tip="분류 · 진행 요소 · 행 메뉴" aria-label="행 메뉴">⋯</button></div>` +
-    `<div class="c-memo${mc ? ' has-color' : ''}">${mc}<div class="m" contenteditable="plaintext-only" spellcheck="false" data-f="memo">${edv(r.memo)}</div></div></div>`;
+    `<button class="more" data-act="menu" data-tip="분류 · 행 메뉴" aria-label="행 메뉴">⋯</button></div>` +
+    `<div class="c-memo${r.mcol ? ' colored' : ''}"${mc}><div class="m" contenteditable="plaintext-only" spellcheck="false" data-f="memo">${edv(r.memo)}</div><button class="mmore" data-act="memomenu" data-tip="메모 색" aria-label="메모 메뉴">⋯</button></div></div>`;
 }
 function shortUrl(u) { try { const x = new URL(u); return x.hostname + (x.pathname.length > 1 ? x.pathname.slice(0, 18) + (x.pathname.length > 18 ? '…' : '') : ''); } catch (e) { return u.slice(0, 30); } }
 
@@ -954,16 +970,22 @@ function splitSentences(text) {
 }
 
 /* ---------------- 편집 동작 ---------------- */
-function newScript(cat) { return { id: uid(), t: 's', text: '', memo: '', cat: cat || null, mc: null, dx: false, dc: null }; }
-function insertScriptAt(gap, focus = true) {
-  let id;
-  commit(() => {
-    const r = newScript(contextAt(P.rows, gap, gap)); id = r.id;
-    P.rows.splice(gap, 0, r);
-  }, { focusId: null });
-  if (focus) focusRow(id);
-  return id;
+function newScript(cats) { return { id: uid(), t: 's', text: '', memo: '', cats: (cats || []).slice(), mcol: null, dx: false, dc: null }; }
+function newRowOf(kind, cats, ptId) {
+  if (kind === 'b') return { id: uid(), t: 'b', h: null };
+  if (kind === 'h') return { id: uid(), t: 'h', title: '' };
+  if (kind === 'p') return { id: uid(), t: 'p', pt: ptId || P.ptypes[0].id, title: '', note: '', link: '', att: null, color: null, icon: null };
+  return newScript(cats);
 }
+/* gap 위치에 행 넣기: kind = s(스크립트) / b(공백) / h(목차 구분선) / p(진행 요소) */
+function insertAt(gap, kind = 's', ptId) {
+  let nr;
+  commit(() => { nr = newRowOf(kind, contextAt(P.rows, gap, gap), ptId); P.rows.splice(gap, 0, nr); });
+  if (kind === 's') focusRow(nr.id);
+  else if (kind === 'h' || kind === 'p') focusRow(nr.id, 'title');
+  return nr.id;
+}
+function insertScriptAt(gap) { return insertAt(gap, 's'); }
 function focusRow(id, field = 'text') {
   const rowEl = rowsEl.querySelector(`.row[data-id="${CSS.escape(id)}"]`); if (!rowEl) return;
   rowEl.classList.add('editing-empty');
@@ -972,18 +994,16 @@ function focusRow(id, field = 'text') {
   const r = rowEl.getBoundingClientRect(); const top = topH();
   if (r.top < top + 40 || r.bottom > innerHeight - 20) window.scrollBy({ top: r.top - top - innerHeight / 3 });
 }
-function afterSelGap() { const ids = orderedSel(); if (!ids.length) return P.rows.length; return idx(ids[ids.length - 1]) + 1; }
-function addBlank() {
-  const gap = afterSelGap();
-  commit(() => P.rows.splice(gap, 0, { id: uid(), t: 'b' }));
-}
 function deleteRows(ids) {
   if (!ids.length) return;
   const s = new Set(ids);
   commit(() => { P.rows = P.rows.filter(r => !s.has(r.id)); ids.forEach(id => { ui.sel.delete(id); delete P.copied[id]; }); });
   toast(`${ids.length}개 행을 삭제했어요 · Ctrl+Z로 되돌리기`);
 }
-function moveRows(ids, gap, adopt) {
+/* 행 옮기기
+   - 행 끌기(adopt): 옮긴 스크립트는 놓은 자리의 분류를 따름(범위 밖에 놓으면 미분류)
+   - 막대 끌기(run): 그 분류와 범위 안에 완전히 들어 있던 분류는 그대로 가져가고, 놓은 자리의 분류가 더해짐 */
+function moveRows(ids, gap, mode) {
   const set = new Set(ids);
   const moving = P.rows.filter(r => set.has(r.id));
   const before = P.rows.map(r => r.id).join('|');
@@ -991,15 +1011,30 @@ function moveRows(ids, gap, adopt) {
   const at = gap - P.rows.slice(0, gap).filter(r => set.has(r.id)).length;
   rest.splice(at, 0, ...moving);
   if (rest.map(r => r.id).join('|') === before) return false;   // 제자리
+  let keep = null;
+  if (mode && mode.run) {
+    const run = mode.run;
+    keep = new Map();
+    moving.forEach(m => {
+      if (m.t !== 's') return;
+      const i = idx(m.id);
+      keep.set(m.id, m.cats.filter(c => { if (c === run.cat) return true; const rr = runAt(c, i); return rr && rr.first >= run.first && rr.last <= run.last; }));
+    });
+  }
   commit(() => {
     P.rows = rest;
-    if (adopt) { const ctx = contextAt(rest, at, at + moving.length); moving.forEach(m => { if (m.t === 's') m.cat = ctx; }); }
+    const ctx = contextAt(rest, at, at + moving.length);
+    moving.forEach(m => {
+      if (m.t !== 's') return;
+      if (keep) m.cats = [...new Set([...keep.get(m.id), ...ctx])];
+      else if (mode === 'adopt') m.cats = ctx.slice();
+    });
   });
   return true;
 }
 function neighborScript(id, dir) {
   const i = idx(id);
-  for (let k = i + dir; k >= 0 && k < P.rows.length; k += dir) { const r = P.rows[k]; if (r.t === 's') return r; if (r.t === 'p') return null; }
+  for (let k = i + dir; k >= 0 && k < P.rows.length; k += dir) { const r = P.rows[k]; if (r.t === 's') return r; if (r.t !== 'b') return null; }
   return null;
 }
 function joinText(a, b) { if (!a) return b; if (!b) return a; return /\s$/.test(a) || /^\s/.test(b) ? a + b : a + ' ' + b; }
@@ -1024,14 +1059,12 @@ function splitText(id, s, e) {
   const t = r.text; s = clamp(s, 0, t.length); e = clamp(e, s, t.length);
   const parts = [t.slice(0, s), t.slice(s, e), t.slice(e)].map(x => x.replace(/^[ \t\u00a0]+|[ \t\u00a0]+$/g, '').replace(/^\n+|\n+$/g, ''));
   if (parts.filter(x => x.trim()).length < 2) { toast('분리할 부분을 문장 가운데에서 골라 주세요'); return false; }
-  let newSelId = null;
   commit(() => {
     const i = idx(id); const pieces = []; let first = true;
-    parts.forEach((p, k) => {
+    parts.forEach(p => {
       if (!p.trim()) return;
-      const nr = first ? r : Object.assign(newScript(r.cat), { dx: r.dx, dc: r.dc });
+      const nr = first ? r : Object.assign(newScript(r.cats), { dx: r.dx, dc: r.dc });
       nr.text = p; if (!first) nr.memo = '';
-      if (k === 1) newSelId = nr.id;
       pieces.push(nr); first = false;
     });
     P.rows.splice(i, 1, ...pieces);
@@ -1039,14 +1072,14 @@ function splitText(id, s, e) {
   getSelection().removeAllRanges(); hideSelPop();
   return true;
 }
-function setCats(ids, catId) {
-  commit(() => ids.forEach(id => { const r = rowById(id); if (r && r.t === 's') r.cat = catId; }));
+/* 분류 켜기/끄기: 고른 행 모두에 있으면 빼고, 아니면 모두에 넣음 */
+function toggleCat(ids, catId) {
+  const rows = ids.map(rowById).filter(r => r && r.t === 's');
+  const all = rows.every(r => r.cats.includes(catId));
+  commit(() => rows.forEach(r => { r.cats = all ? r.cats.filter(c => c !== catId) : [...new Set([...r.cats, catId])]; }));
 }
-function insertProgress(afterId, ptId) {
-  const nr = { id: uid(), t: 'p', pt: ptId, title: '', note: '', link: '', att: null, color: null, icon: null, fold: false };
-  commit(() => { const i = afterId ? idx(afterId) + 1 : P.rows.length; P.rows.splice(i, 0, nr); });
-  focusRow(nr.id, 'title');
-}
+function clearCats(ids) { commit(() => ids.forEach(id => { const r = rowById(id); if (r && r.t === 's') r.cats = []; })); }
+function insertProgress(afterId, ptId) { insertAt(afterId ? idx(afterId) + 1 : P.rows.length, 'p', ptId); }
 function syncFromEl(el) {
   const f = el.dataset.f; if (!f || !el.isConnected || rendering) return;
   const rowEl = el.closest('.row'); if (!rowEl) return;
@@ -1069,10 +1102,15 @@ async function writeClipboard(text) {
 async function copyRow(id) {
   syncAll();
   const r = rowById(id); if (!r) return;
+  if (P.copied[id]) {   // 이미 복사 표시가 있으면 다시 눌렀을 때 표시만 해제
+    delete P.copied[id]; touch();
+    const b0 = rowsEl.querySelector(`.row[data-id="${CSS.escape(id)}"] .copy`); if (b0) { b0.classList.remove('copied'); b0.dataset.tip = '복사'; }
+    return;
+  }
   const ok = await writeClipboard(copyString(r));
   if (!ok) { toast('클립보드에 복사하지 못했어요'); return; }
   P.copied[id] = 1; touch();
-  const b = rowsEl.querySelector(`.row[data-id="${CSS.escape(id)}"] .copy`); if (b) { b.classList.add('copied'); b.dataset.tip = '복사됨 · 다시 누르면 다시 복사'; }
+  const b = rowsEl.querySelector(`.row[data-id="${CSS.escape(id)}"] .copy`); if (b) { b.classList.add('copied'); b.dataset.tip = '복사됨 · 다시 누르면 표시 해제'; }
 }
 function resetCopied(id) {
   if (id) delete P.copied[id]; else P.copied = {};
@@ -1085,7 +1123,6 @@ function updSelUI() {
   const n = ui.sel.size;
   $('#selLabel').textContent = n ? `선택 ${n}개` : '선택 0';
   $('#btnDelSel').disabled = !n;
-  $('#btnClearSel').disabled = !n;
   $('#btnMergeSel').disabled = orderedSel().filter(id => rowById(id).t === 's').length < 2;
   updSplitBtn();
 }
@@ -1093,9 +1130,14 @@ function updSplitBtn() { $('#btnSplitSel').disabled = !currentTextSel(); }
 function clickSelect(id, e) {
   if (e.shiftKey && ui.anchor && rowById(ui.anchor)) {
     const a = idx(ui.anchor), b = idx(id);
+    if (!(e.ctrlKey || e.metaKey)) ui.sel.clear();
     for (let i = Math.min(a, b); i <= Math.max(a, b); i++) ui.sel.add(P.rows[i].id);
-  } else {
+  } else if (e.ctrlKey || e.metaKey) {
     if (ui.sel.has(id)) ui.sel.delete(id); else ui.sel.add(id);
+    ui.anchor = id;
+  } else {
+    const only = ui.sel.size === 1 && ui.sel.has(id);
+    ui.sel.clear(); if (!only) ui.sel.add(id);
     ui.anchor = id;
   }
   updSelUI();
@@ -1133,7 +1175,7 @@ function runSearch(jump) {
   if (!q) { ui.search.hits = []; ui.search.cur = -1; $('#searchCount').textContent = ''; renderSidebarSearchOnly(); return; }
   const hits = [];
   P.rows.forEach(r => {
-    const hay = r.t === 's' ? r.text + '\n' + r.memo : r.t === 'p' ? r.title + '\n' + r.note : '';
+    const hay = r.t === 's' ? r.text + '\n' + r.memo : r.t === 'p' ? r.title + '\n' + r.note : r.t === 'h' ? r.title : '';
     if (hay.toLowerCase().includes(q)) hits.push(r.id);
   });
   const prevId = ui.search.hits[ui.search.cur];
@@ -1260,25 +1302,22 @@ function targetIdsFor(row) {
 }
 function catSubmenu(ids, anchorRect) {
   const rows = ids.map(rowById);
-  const items = [{ header: ids.length > 1 ? `분류 지정 · 선택 ${ids.length}개` : '분류 지정' }];
-  catsInTreeOrder().forEach(({ c, d }) => items.push({
-    label: c.name, dot: c.color, indent: d, chk: rows.every(r => r.cat === c.id),
-    act: () => setCats(ids, c.id),
+  const items = [{ header: ids.length > 1 ? `분류 · 선택 ${ids.length}개 (누를 때마다 켜고 끔)` : '분류 (누를 때마다 켜고 끔)' }];
+  P.cats.forEach(c => items.push({
+    label: c.name, dot: c.color, chk: rows.every(r => r.cats.includes(c.id)),
+    act: () => toggleCat(ids, c.id),
   }));
   items.push('-');
-  items.push({ label: '분류 해제', icon: ICO.uncopy.replace('M3 3l18 18', 'M3 3l18 18'), disabled: rows.every(r => !r.cat), act: () => setCats(ids, null) });
+  items.push({ label: '분류 모두 해제', icon: ICO.uncopy, disabled: rows.every(r => !r.cats.length), act: () => clearCats(ids) });
   items.push({ label: '새 분류 만들기…', icon: ICO.plus, act: () => setTimeout(() => newCatForm(ids, anchorRect), 0) });
   return items;
 }
-function newCatForm(ids, anchorRect, presetParent) {
-  const r0 = rowById(ids[0]);
+function newCatForm(ids, anchorRect) {
   let color = PALETTE[(P.cats.length * 5 + 3) % 16];
-  let parent = presetParent !== undefined ? presetParent : (r0 && r0.cat) || '';
   openMenu([{ header: ids && ids.length ? '새 분류 만들고 지정' : '새 분류' }, {
     render: box => {
       box.className = 'form';
-      box.innerHTML = `<input type="text" class="nc-name" placeholder="분류 이름" maxlength="40">
-        <select class="nc-parent"><option value="">상위 분류 없음 (독립 분류)</option>${catsInTreeOrder().map(({ c, d }) => `<option value="${c.id}" ${c.id === parent ? 'selected' : ''}>${'\u00a0\u00a0'.repeat(d)}${esc(c.name)}의 하위 분류</option>`).join('')}</select>`;
+      box.innerHTML = `<input type="text" class="nc-name" placeholder="분류 이름" maxlength="40">`;
       const sw = document.createElement('div'); box.append(sw);
       const draw = () => { sw.innerHTML = ''; swatchesBox(sw, color, c => { color = c; draw(); }, false); };
       draw();
@@ -1288,12 +1327,11 @@ function newCatForm(ids, anchorRect, presetParent) {
       const nm = box.querySelector('.nc-name');
       const go = () => {
         const name = nm.value.trim(); if (!name) { nm.focus(); return; }
-        const p = box.querySelector('.nc-parent').value || null;
         closeMenus(0);
         commit(() => {
-          const c = { id: uid(), name, color, parent: p, indent: 0, showName: false };
+          const c = { id: uid(), name, color, indent: 0, showName: false };
           P.cats.push(c); rebuildCatMap();
-          (ids || []).forEach(id => { const r = rowById(id); if (r && r.t === 's') r.cat = c.id; });
+          (ids || []).forEach(id => { const r = rowById(id); if (r && r.t === 's') r.cats = [...new Set([...r.cats, c.id])]; });
         });
       };
       acts.lastChild.onclick = e => { e.stopPropagation(); go(); };
@@ -1303,41 +1341,58 @@ function newCatForm(ids, anchorRect, presetParent) {
     }
   }], anchorRect, { width: 250 });
 }
+/* + 버튼: 무엇을 넣을지 고르기 */
+function insertItems(gap) {
+  return [
+    { header: '여기에 넣기' },
+    { label: '스크립트', icon: ICO.plus, id: 'i-s', act: () => insertAt(gap, 's') },
+    { label: '공백', icon: ICO.blank, id: 'i-b', act: () => insertAt(gap, 'b') },
+    { label: '목차 구분선', icon: ICO.toc, id: 'i-h', act: () => insertAt(gap, 'h') },
+    '-',
+    { header: '진행 요소' },
+    ...P.ptypes.map(pt => ({ label: pt.name, icon: `<span style="color:${esc(pt.color)};display:inline-flex">${picon(pt.icon)}</span>`, act: () => insertAt(gap, 'p', pt.id) })),
+  ];
+}
 function rowMenu(row, btn) {
   const at = btn.getBoundingClientRect();
   btn.classList.add('open');
   const onClose = () => btn.classList.remove('open');
-  if (row.t === 'b') {
+  const i = idx(row.id);
+  const multiDel = ui.sel.has(row.id) && ui.sel.size > 1;
+  const common = [
+    { label: '위에 넣기', icon: ICO.up, sub: () => insertItems(idx(row.id)) },
+    { label: '아래에 넣기', icon: ICO.down, id: 'm-below', sub: () => insertItems(idx(row.id) + 1) },
+  ];
+  if (row.t === 'b' || row.t === 'h') {
     openMenu([
-      { label: '위에 새 스크립트', icon: ICO.up, act: () => insertScriptAt(idx(row.id)) },
-      { label: '아래에 새 스크립트', icon: ICO.down, act: () => insertScriptAt(idx(row.id) + 1) },
-      { label: '아래에 진행 요소', icon: ICO.flag, sub: () => P.ptypes.map(pt => ({ label: pt.name, icon: `<span style="color:${esc(pt.color)}">${picon(pt.icon)}</span>`, act: () => insertProgress(row.id, pt.id) })) },
+      ...common,
+      row.t === 'b' && row.h ? { label: '공백 높이 기본으로', icon: ICO.blank, act: () => commit(() => { row.h = null; }) } : null,
       '-',
-      { label: ui.sel.has(row.id) && ui.sel.size > 1 ? `선택한 ${ui.sel.size}개 삭제` : '공백 삭제', icon: ICO.trash, danger: true, act: () => deleteRows(ui.sel.has(row.id) ? orderedSel() : [row.id]) },
+      { label: multiDel ? `선택한 ${ui.sel.size}개 삭제` : (row.t === 'b' ? '공백 삭제' : '구분선 삭제'), icon: ICO.trash, danger: true, id: 'm-del', act: () => deleteRows(multiDel ? orderedSel() : [row.id]) },
     ], at, { onClose });
     return;
   }
-  if (row.t === 'p') { progMenu(row, at, onClose); return; }
+  if (row.t === 'p') { progMenu(row, at, onClose, common); return; }
   const ids = targetIdsFor(row), multi = ids.length > 1;
   const up = neighborScript(row.id, -1), dn = neighborScript(row.id, 1);
   openMenu([
     { label: multi ? `분류 지정 (선택 ${ids.length}개)` : '분류 지정', icon: ICO.tag, sub: () => catSubmenu(ids, at), id: 'm-cat' },
-    { label: '진행 요소 추가', icon: ICO.flag, id: 'm-prog', sub: () => [{ header: '이 스크립트 아래에 추가' }, ...P.ptypes.map(pt => ({ label: pt.name, icon: `<span style="color:${esc(pt.color)};display:inline-flex">${picon(pt.icon)}</span>`, act: () => insertProgress(row.id, pt.id) }))] },
     '-',
     { label: row.dx ? '/desc 다시 붙이기' : '/desc 제외', icon: ICO.desc, id: 'm-dx', act: () => commit(() => ids.forEach(id => { rowById(id).dx = !row.dx; })) },
     { label: '/desc 문구 수정…', icon: ICO.desc, act: () => setTimeout(() => descPop(row, at), 0) },
-    { label: '메모 색 표시', icon: ICO.memo, sub: () => [{ header: '메모에 분류색 표시' }, ...catsInTreeOrder().map(({ c, d }) => ({ label: c.name, dot: c.color, indent: d, chk: row.mc === c.id, act: () => commit(() => ids.forEach(id => rowById(id).mc = c.id)) })), '-', { label: '표시 안 함', disabled: !row.mc, act: () => commit(() => ids.forEach(id => rowById(id).mc = null)) }] },
     '-',
     { label: '위쪽 스크립트와 합치기', icon: ICO.up, disabled: !up, id: 'm-mu', act: () => mergeWith(row.id, -1) },
     { label: '아래쪽 스크립트와 합치기', icon: ICO.down, disabled: !dn, id: 'm-md', act: () => mergeWith(row.id, 1) },
     '-',
-    { label: '위에 새 스크립트', icon: ICO.plus, act: () => insertScriptAt(idx(row.id)) },
-    { label: '아래에 새 스크립트', icon: ICO.plus, act: () => insertScriptAt(idx(row.id) + 1) },
-    { label: '아래에 공백', icon: ICO.blank, act: () => commit(() => P.rows.splice(idx(row.id) + 1, 0, { id: uid(), t: 'b' })) },
-    P.copied[row.id] ? { label: '복사 표시 해제', icon: ICO.uncopy, act: () => resetCopied(row.id) } : null,
+    ...common,
     '-',
     { label: multi ? `선택한 ${ids.length}개 삭제` : '삭제', icon: ICO.trash, danger: true, id: 'm-del', act: () => deleteRows(multi ? orderedSel() : [row.id]) },
   ], at, { onClose });
+}
+function memoMenu(row, btn) {
+  const at = btn.getBoundingClientRect();
+  btn.classList.add('open');
+  openMenu([{ header: '메모 색' }, { render: box => swatchesBox(box, row.mcol, c => { closeMenus(0); commit(() => { row.mcol = c; }); }, true, '기본색') }], at, { onClose: () => btn.classList.remove('open') });
 }
 function descPop(row, at) {
   openMenu([{ header: 'Roll20 /desc · 이 스크립트' }, {
@@ -1355,9 +1410,11 @@ function descPop(row, at) {
     }
   }], at, { width: 260 });
 }
-function progMenu(row, at, onClose) {
+function openNote(row) { ui.noteOpen = row.id; render({ keepFocus: false }); focusRow(row.id, 'note'); }
+function progMenu(row, at, onClose, common) {
   const pt = P.ptypes.find(t => t.id === row.pt) || P.ptypes[0];
   openMenu([
+    { label: row.note ? '설명 수정' : '설명 추가', icon: ICO.desc, id: 'p-note', act: () => openNote(row) },
     { label: '유형 변경', icon: ICO.shapes, sub: () => P.ptypes.map(t => ({ label: t.name, icon: `<span style="color:${esc(t.color)};display:inline-flex">${picon(t.icon)}</span>`, chk: t.id === row.pt, act: () => commit(() => { row.pt = t.id; }) })) },
     { label: '아이콘 변경', icon: ICO.shapes, act: () => setTimeout(() => iconPop(at, row.icon || pt.icon, k => commit(() => { row.icon = k === pt.icon ? null : k; })), 0) },
     { label: row.color ? '이 박스 색상 (개별 지정됨)' : '이 박스만 색상 바꾸기', icon: ICO.palette, act: () => setTimeout(() => colorPop(at, row.color, c => commit(() => { row.color = c; }), true, '유형 색 따르기'), 0) },
@@ -1365,10 +1422,8 @@ function progMenu(row, at, onClose) {
     { label: row.link ? '링크 수정…' : '링크 추가…', icon: ICO.link, act: () => setTimeout(() => linkForm(row, at), 0) },
     { label: row.att ? '첨부 파일 바꾸기…' : '파일 첨부…', icon: ICO.clip, act: () => pickAttachment(row.id) },
     row.att ? { label: '첨부 파일 삭제', icon: ICO.trash, act: () => commit(() => { row.att = null; }) } : null,
-    { label: row.fold ? '펼치기' : '접기', icon: ICO.chev, act: () => commit(() => { row.fold = !row.fold; }) },
     '-',
-    { label: '위에 새 스크립트', icon: ICO.plus, act: () => insertScriptAt(idx(row.id)) },
-    { label: '아래에 새 스크립트', icon: ICO.plus, act: () => insertScriptAt(idx(row.id) + 1) },
+    ...common,
     '-',
     { label: '진행 요소 삭제', icon: ICO.trash, danger: true, act: () => deleteRows(ui.sel.has(row.id) && ui.sel.size > 1 ? orderedSel() : [row.id]) },
   ], at, { onClose });
@@ -1446,11 +1501,12 @@ rowsEl.addEventListener('click', e => {
   const act = actEl.dataset.act;
   if (act === 'raw') return openRawDialog();
   if (act === 'addfirst') return insertScriptAt(P.rows.length);
+  if (act === 'addmenu') { e.stopPropagation(); return openMenu(insertItems(P.rows.length), actEl.getBoundingClientRect()); }
   if (!row) return;
   if (act === 'copy') return copyRow(row.id);
   if (act === 'menu') { e.stopPropagation(); return rowMenu(row, actEl); }
   if (act === 'desc') { e.stopPropagation(); if (row.dx) commit(() => { row.dx = false; }); else descPop(row, actEl.getBoundingClientRect()); return; }
-  if (act === 'pfold') return commit(() => { row.fold = !row.fold; });
+  if (act === 'memomenu') { e.stopPropagation(); return memoMenu(row, actEl); }
   if (act === 'picon') { e.stopPropagation(); const pt = P.ptypes.find(t => t.id === row.pt); return iconPop(actEl.getBoundingClientRect(), row.icon || pt.icon, k => commit(() => { row.icon = k === pt.icon ? null : k; })); }
   if (act === 'plink') { e.preventDefault(); if (/^https?:\/\//i.test(row.link)) window.open(row.link, '_blank', 'noopener'); return; }
   if (act === 'patt') { const a = ATT[row.att]; if (!a) return; const l = document.createElement('a'); l.href = a.data; l.download = a.name; document.body.append(l); l.click(); l.remove(); return; }
@@ -1461,7 +1517,7 @@ rowsEl.addEventListener('mousedown', e => {
   const tx = e.target.closest('.tx');
   if (tx && !e.target.closest('.t') && !e.target.closest('.desc')) { e.preventDefault(); const t = tx.querySelector('.t'); setCaret(t, getText(t).length); return; }
   const cm = e.target.closest('.c-memo');
-  if (cm && !e.target.closest('.m') && cm.querySelector('.m')) { e.preventDefault(); const m = cm.querySelector('.m'); setCaret(m, getText(m).length); }
+  if (cm && !e.target.closest('.m') && !e.target.closest('[data-act]') && cm.querySelector('.m')) { e.preventDefault(); const m = cm.querySelector('.m'); setCaret(m, getText(m).length); }
 });
 /* 입력 → 모델 */
 const isEd = el => el && el.isContentEditable && el.dataset && el.dataset.f;
@@ -1507,7 +1563,8 @@ rowsEl.addEventListener('keydown', e => {
   const el = e.target; if (!isEd(el)) return;
   if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.isComposing) { e.preventDefault(); insertNewline(el); }
 });
-rowsEl.addEventListener('focusout', e => { if (isEd(e.target)) { syncFromEl(e.target); endTyping(); const rowEl = e.target.closest('.row'); rowEl && rowEl.classList.remove('editing-empty'); renderSidebarSoon(); } });
+rowsEl.addEventListener('focusout', e => { if (isEd(e.target)) { syncFromEl(e.target); endTyping();
+    if (e.target.classList.contains('pnote') && ui.noteOpen) { const r0 = rowById(ui.noteOpen); ui.noteOpen = null; if (r0 && !r0.note) setTimeout(() => render(), 0); } const rowEl = e.target.closest('.row'); rowEl && rowEl.classList.remove('editing-empty'); renderSidebarSoon(); } });
 let searchT = 0;
 
 /* 제목/부제목 */
@@ -1557,6 +1614,7 @@ function autoScroll() {
 rowsEl.addEventListener('pointerdown', e => {
   if (e.button !== 0) return;
   const rowEl = e.target.closest('.row'); if (!rowEl) return;
+  if (e.target.closest('.bgrip')) { startBlankResize(rowEl, e); return; }
   const onCopy = !!e.target.closest('.copy');
   if (!onCopy && e.target.closest('[data-act],[contenteditable="plaintext-only"],.tx,a,input')) return;
   if (e.target.closest('.c-memo') && rowEl.querySelector('.m')) return;   // 메모 칸은 편집 영역
@@ -1574,6 +1632,21 @@ rowsEl.addEventListener('pointerdown', e => {
   };
   document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp);
 });
+function startBlankResize(rowEl, e) {
+  e.preventDefault(); e.stopPropagation();
+  const r = rowById(rowEl.dataset.id); if (!r) return;
+  const sy = e.clientY, h0 = rowEl.getBoundingClientRect().height;
+  let h = h0;
+  document.body.classList.add('resizing-row'); hideGap();
+  dragState = { kind: 'blank-resize', move() { } };
+  const onMove = ev => { h = Math.round(clamp(h0 + ev.clientY - sy, 10, 600)); rowEl.style.height = h + 'px'; rowEl.style.minHeight = h + 'px'; scheduleBars(); };
+  const onUp = () => {
+    document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp);
+    dragState = null; document.body.classList.remove('resizing-row');
+    if (Math.abs(h - h0) >= 1) commit(() => { r.h = h; }); else layoutBars();
+  };
+  document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp);
+}
 function beginRowDrag(id, e) {
   const ids = ui.sel.has(id) ? orderedSel() : [id];
   const set = new Set(ids);
@@ -1591,11 +1664,11 @@ function beginRowDrag(id, e) {
       const rest = P.rows.filter(r => !set.has(r.id));
       const at = gap - P.rows.slice(0, gap).filter(r => set.has(r.id)).length;
       const ctx = contextAt(rest, at, at);
-      showInd(gap, depthOf(ctx));
+      showInd(gap, ctxDepth(ctx));
     },
     end() {
       cleanupDrag();
-      if (gap != null) moveRows(ids, gap, true);
+      if (gap != null) moveRows(ids, gap, 'adopt');
     },
   };
   lastPointer = e; dragState.move(e);
@@ -1638,44 +1711,24 @@ function scriptIndexAt(clientY) { // 포인터 위치의 스크립트 행(전체
   });
   return best;
 }
-function eligibleForRun(r, run) {
-  if (r.t !== 's') return true;
-  if (ancAt(r.cat, run.d) === run.cat) return true;
-  if (ancAt(r.cat, run.d) !== null) return false;              // 같은 깊이의 다른 분류
-  if (run.d === 0) return true;
-  const parent = ancAt(run.cat, run.d - 1);
-  return ancAt(r.cat, run.d - 1) === parent;                   // 하위 분류는 상위 범위 안에서만
-}
-function runLimits(run) {
-  let lo = run.first, hi = run.last;
-  for (let i = run.first - 1; i >= 0; i--) { const r = P.rows[i]; if (!eligibleForRun(r, run)) break; if (r.t === 's') lo = i; }
-  for (let i = run.last + 1; i < P.rows.length; i++) { const r = P.rows[i]; if (!eligibleForRun(r, run)) break; if (r.t === 's') hi = i; }
+function runLimits() {   // 끝은 어느 스크립트까지든 늘릴 수 있음
+  let lo = -1, hi = -1;
+  P.rows.forEach((r, i) => { if (r.t === 's') { if (lo < 0) lo = i; hi = i; } });
   return [lo, hi];
 }
 function applyRunRange(run, f, l) {
-  const parent = run.d === 0 ? null : ancAt(run.cat, run.d - 1);
   commit(() => {
     for (let i = Math.min(f, run.first); i <= Math.max(l, run.last); i++) {
       const r = P.rows[i]; if (r.t !== 's') continue;
-      const inside = i >= f && i <= l;
-      const has = ancAt(r.cat, run.d) === run.cat;
-      if (inside && !has) r.cat = run.cat;
-      else if (!inside && has) r.cat = parent;               // 상위가 줄면 그 안의 하위도 함께 빠짐
+      const inside = i >= f && i <= l, has = r.cats.includes(run.cat);
+      if (inside && !has) r.cats = [...r.cats, run.cat];
+      else if (!inside && has) r.cats = r.cats.filter(c => c !== run.cat);
     }
   });
 }
 function validRunGaps(run) {
-  const n = P.rows.length; const ok = [];
-  let pr = null;
-  if (run.d > 0) pr = RUNS.find(x => x.d === run.d - 1 && x.first <= run.first && x.last >= run.last);
-  for (let g = 0; g <= n; g++) {
-    if (g > run.first && g <= run.last) continue;              // 자기 범위 안
-    if (pr && (g < pr.first || g > pr.last + 1)) continue;     // 하위 막대는 상위 범위 안에서만
-    const inside = RUNS.some(x => x !== run && x.d === run.d && g > x.first && g <= x.last);
-    if (inside) continue;
-    if (run.d === 0 && RUNS.some(x => x.d === 0 && x !== run && g > x.first && g <= x.last)) continue;
-    ok.push(g);
-  }
+  const ok = [];
+  for (let g = 0; g <= P.rows.length; g++) if (!(g > run.first && g <= run.last)) ok.push(g);
   return ok;
 }
 function startBarDrag(run, mode, bar, e) {
@@ -1700,12 +1753,12 @@ function startBarDrag(run, mode, bar, e) {
         if (gap == null) { hideInd(); return; }
         const rest = P.rows.filter(r => !set.has(r.id));
         const at = gap - P.rows.slice(0, gap).filter(r => set.has(r.id)).length;
-        showInd(gap, run.d > 0 ? depthOf(contextAt(rest, at, at)) : -1);
+        showInd(gap, ctxDepth(contextAt(rest, at, at)));
       },
-      end() { cleanupDrag(); if (gap != null) moveRows(ids, gap, false); },
+      end() { cleanupDrag(); if (gap != null) moveRows(ids, gap, { run }); },
     };
   } else {
-    const [lo, hi] = runLimits(run);
+    const [lo, hi] = runLimits();
     let f = run.first, l = run.last;
     const base = rowsEl.offsetTop;
     dragState = {
@@ -1716,7 +1769,7 @@ function startBarDrag(run, mode, bar, e) {
         const els = rowEls(); const a = els[f], b = els[l];
         const top = base + a.offsetTop + 5, bot = base + b.offsetTop + b.offsetHeight - 5;
         bar.style.top = top + 'px'; bar.style.height = Math.max(8, bot - top) + 'px';
-        rowEls().forEach((el, k) => el.classList.toggle('found', k >= f && k <= l && P.rows[k].t === 's' && ancAt(P.rows[k].cat, run.d) !== run.cat));
+        rowEls().forEach((el, k) => el.classList.toggle('found', k >= f && k <= l && P.rows[k].t === 's' && !P.rows[k].cats.includes(run.cat)));
       },
       end() { cleanupDrag(); rowEls().forEach(el => el.classList.remove('found')); if (f !== run.first || l !== run.last) applyRunRange(run, f, l); else layoutBars(); },
     };
@@ -1725,33 +1778,41 @@ function startBarDrag(run, mode, bar, e) {
   autoScrollRAF = requestAnimationFrame(autoScroll);
 }
 
-/* ---- 행 사이 + 버튼 ---- */
-const gapPlus = $('#gapPlus'); let gapPlusAt = null;
-function hideGap() { gapPlus.classList.remove('on'); gapPlusAt = null; }
+/* ---- 행 사이 + 버튼 (스크립트 칸 가운데) ---- */
+const gapPlus = $('#gapPlus'), gapLine = $('#gapLine'); let gapPlusAt = null, gapMenuOpen = false;
+function hideGap() { if (gapMenuOpen) return; gapPlus.classList.remove('on'); gapLine.classList.remove('on'); gapPlusAt = null; }
 sheet.addEventListener('mousemove', e => {
   if (dragState || e.buttons) { hideGap(); return; }
-  if (e.target === gapPlus) return;
+  if (e.target === gapPlus || gapMenuOpen) return;
   const sr = sheet.getBoundingClientRect();
   const x = e.clientX - sr.left;
-  if (x > sheet.clientWidth - parseFloat(getComputedStyle(sheet).getPropertyValue('--memow'))) { hideGap(); return; }
+  const scriptW = sheet.clientWidth - parseFloat(getComputedStyle(sheet).getPropertyValue('--memow'));
+  if (x > scriptW) { hideGap(); return; }
   const els = rowEls(); if (!els.length) { hideGap(); return; }
   let g = null;
   for (let i = 0; i < els.length; i++) {
     const r = els[i].getBoundingClientRect();
-    if (e.clientY >= r.top - 6 && e.clientY <= r.bottom + 6) {
-      if (e.clientY - r.top < 6) { g = i; break; }
-      if (r.bottom - e.clientY < 6) { g = i + 1; break; }
+    if (e.clientY >= r.top - 7 && e.clientY <= r.bottom + 7) {
+      if (e.clientY - r.top < 7) { g = i; break; }
+      if (r.bottom - e.clientY < 7) { g = i + 1; break; }
       break;
     }
   }
   if (g == null) { hideGap(); return; }
   gapPlusAt = g;
-  gapPlus.style.left = '22px'; gapPlus.style.top = gapY(g) + 'px';
-  gapPlus.classList.add('on');
+  const y = gapY(g);
+  gapPlus.style.left = (scriptW / 2) + 'px'; gapPlus.style.top = y + 'px';
+  gapLine.style.left = '50px'; gapLine.style.width = (scriptW - 70) + 'px'; gapLine.style.top = y + 'px';
+  gapPlus.classList.add('on'); gapLine.classList.add('on');
 });
 sheet.addEventListener('mouseleave', hideGap);
 gapPlus.addEventListener('mousedown', e => e.preventDefault());
-gapPlus.addEventListener('click', e => { e.stopPropagation(); if (gapPlusAt != null) { const g = gapPlusAt; hideGap(); insertScriptAt(g); } });
+gapPlus.addEventListener('click', e => {
+  e.stopPropagation(); if (gapPlusAt == null) return;
+  const g = gapPlusAt; gapMenuOpen = true;
+  const m = openMenu(insertItems(g), gapPlus.getBoundingClientRect(), { onClose: () => { gapMenuOpen = false; hideGap(); } });
+  const first = m.querySelector('[data-mid=i-s]'); if (first) first.focus();
+});
 
 /* ---- 메모 너비 경계선 ---- */
 $('#memoResizer').addEventListener('pointerdown', e => {
@@ -1777,15 +1838,13 @@ $('#sidebarResizer').addEventListener('pointerdown', e => {
 
 /* ---------------- 상단바 / 도구 모음 ---------------- */
 const tbNoBlur = el => el.addEventListener('mousedown', e => e.preventDefault());
-['#btnSplitSel', '#btnAddScript', '#btnAddBlank', '#btnMergeSel', '#btnDelSel', '#btnClearSel', '#btnUndo', '#btnRedo', '#selPopSplit'].forEach(s => tbNoBlur($(s)));
+['#btnSplitSel', '#btnMergeSel', '#btnDelSel', '#btnUndo', '#btnRedo', '#selPopSplit'].forEach(s => tbNoBlur($(s)));
 $('#btnSidebar').onclick = () => { ui.sideOpen = !ui.sideOpen; applyUi(); saveUi(); renderSidebar(); layoutBars(); };
 $('#btnUndo').onclick = undo;
 $('#btnRedo').onclick = redo;
 $('#btnRoll20').onclick = () => commit(() => { P.settings.roll20 = !P.settings.roll20; applySettings(); });
-$('#btnAddScript').onclick = () => insertScriptAt(afterSelGap());
-$('#btnAddBlank').onclick = addBlank;
 $('#btnDelSel').onclick = () => deleteRows(orderedSel());
-$('#btnClearSel').onclick = clearSel;
+$('#sheetTail').addEventListener('click', () => { if (ui.sel.size) clearSel(); });
 $('#btnMergeSel').onclick = () => mergeRows(orderedSel());
 $('#btnSplitSel').onclick = () => { const ts = currentTextSel(); if (ts) splitText(ts.id, ts.s, ts.e); else toast('본문에서 분리할 부분을 마우스로 드래그해 고르세요'); };
 $('#selPopSplit').onclick = () => { const ts = currentTextSel() || ui.textSel; if (ts) splitText(ts.id, ts.s, ts.e); };
@@ -1826,13 +1885,14 @@ new ResizeObserver(() => scheduleBars()).observe(rowsEl);
 new ResizeObserver(() => scheduleBars()).observe(sheet);
 
 /* ---------------- 원문 가져오기 ---------------- */
-function openRawDialog() {
+function openRawDialog(initialFile) {
   const has = P.rows.length > 0;
   const body = document.createElement('div');
-  body.innerHTML = `<p>시나리오 원문 전체를 붙여넣으세요. 마침표·물음표·느낌표·말줄임표(. ? ! … ...)를 기준으로 기본 스크립트로 나눕니다. 줄바꿈만으로는 나누지 않으며, 분류는 붙이지 않습니다.</p>
+  body.innerHTML = `<p>시나리오 원문 전체를 붙여넣거나, PDF·텍스트 파일을 이 창에 끌어다 놓으세요. 마침표·물음표·느낌표·말줄임표(. ? ! … ...)를 기준으로 기본 스크립트로 나눕니다. 줄바꿈만으로는 나누지 않으며, 분류는 붙이지 않습니다.</p>
+    <div class="rawfile"><button type="button" class="btn" id="rawPick">PDF·텍스트 파일 고르기</button><label><input type="checkbox" id="rawPgNum" checked> PDF의 페이지 번호 줄 빼기</label><span class="rawstat" id="rawStat"></span><input type="file" id="rawFile" accept=".pdf,.txt,application/pdf,text/plain" hidden></div>
     <textarea id="rawInput" spellcheck="false" placeholder="여기에 원문을 붙여넣으세요"></textarea>
     ${has ? `<div class="opts"><label><input type="radio" name="rawmode" value="append" checked> 지금 스크립트 뒤에 이어 붙이기</label><label><input type="radio" name="rawmode" value="replace"> 지금 스크립트를 모두 바꾸기</label></div>` : ''}
-    <div class="note">가져온 원문은 가공 전 그대로 「원문」 칸에 보존돼요. 잘못 나뉜 문장은 ⋯ 메뉴의 합치기, 또는 텍스트를 드래그한 뒤 분리로 고칠 수 있어요.</div>`;
+    <div class="note">가져온 원문은 가공 전 그대로 「원문」 칸에 보존돼요. PDF에서 가져온 글은 나누기 전에 이 칸에서 확인하고 고칠 수 있어요. 잘못 나뉜 문장은 ⋯ 메뉴의 합치기, 또는 텍스트를 드래그한 뒤 분리로 고칠 수 있어요.</div>`;
   dialog({
     title: '원문 가져오기', body, wide: true,
     buttons: [{ label: '취소', value: null }, {
@@ -1845,13 +1905,106 @@ function openRawDialog() {
         return true;
       }
     }],
-    onOpen: back => setTimeout(() => back.querySelector('#rawInput').focus(), 0),
+    onOpen: back => {
+      const ta = back.querySelector('#rawInput'), stat = back.querySelector('#rawStat'), fi = back.querySelector('#rawFile');
+      const load = async f => {
+        if (!f) return;
+        stat.textContent = '읽는 중…';
+        try {
+          const text = await readSourceFile(f, back.querySelector('#rawPgNum').checked, (n, t) => { stat.textContent = `읽는 중… ${n}/${t}쪽`; });
+          ta.value = ta.value.trim() ? ta.value.replace(/\s+$/, '') + '\n\n' + text : text;
+          stat.textContent = `「${f.name}」에서 ${text.length.toLocaleString()}자를 가져왔어요`;
+        } catch (err) { stat.textContent = err.message || String(err); }
+      };
+      back.querySelector('#rawPick').onclick = () => { fi.value = ''; fi.click(); };
+      fi.onchange = () => load(fi.files[0]);
+      const dlg = back.querySelector('.dlg');
+      dlg.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); dlg.classList.add('dropping'); } });
+      dlg.addEventListener('dragleave', e => { if (!dlg.contains(e.relatedTarget)) dlg.classList.remove('dropping'); });
+      dlg.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (!f) return; e.preventDefault(); e.stopPropagation(); dlg.classList.remove('dropping'); load(f); });
+      if (initialFile) load(initialFile);
+      setTimeout(() => ta.focus(), 0);
+    },
   });
 }
+/* ---- PDF·텍스트 파일 읽기 (브라우저 안에서만 처리, 어디에도 보내지 않음) ---- */
+let pdfjsP = null;
+function pdfjsLib() {
+  if (!pdfjsP) {
+    const base = new URL('lib/pdfjs/', location.href).href;
+    pdfjsP = import(base + 'pdf.min.mjs').then(m => { m.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs'; return m; })
+      .catch(e => { pdfjsP = null; throw new Error(location.protocol === 'file:' ? 'PDF 읽기는 GitHub Pages 주소로 열었을 때 쓸 수 있어요.' : 'PDF 읽기 도구(lib 폴더)를 불러오지 못했어요. lib 폴더가 함께 올라갔는지 확인해 주세요.'); });
+  }
+  return pdfjsP;
+}
+const PAGE_NUM_RE = [/^[\s\-–—·•(\[<]*\d{1,4}[\s\-–—·•)\]>]*$/, /^\d{1,4}\s*\/\s*\d{1,4}$/, /^(p|pp|page|페이지)\.?\s*\d{1,4}$/i, /^\d{1,4}\s*(쪽|페이지|p)$/i];
+async function readSourceFile(f, dropPageNums, onProgress) {
+  const isPdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf';
+  if (!isPdf) {
+    if (/\.txt$/i.test(f.name) || (f.type || '').startsWith('text/')) return (await f.text()).replace(/\r\n?/g, '\n');
+    throw new Error('PDF나 텍스트(.txt) 파일만 읽을 수 있어요.');
+  }
+  const pdfjs = await pdfjsLib();
+  let doc;
+  try {
+    doc = await pdfjs.getDocument({ data: new Uint8Array(await f.arrayBuffer()), cMapUrl: new URL('lib/pdfjs/cmaps/', location.href).href, cMapPacked: true, isEvalSupported: false, disableFontFace: true }).promise;
+  } catch (e) {
+    throw new Error(e && e.name === 'PasswordException' ? '암호가 걸린 PDF라 읽을 수 없어요.' : 'PDF를 열지 못했어요. 파일이 손상됐을 수 있어요.');
+  }
+  const pages = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    onProgress && onProgress(n, doc.numPages);
+    const page = await doc.getPage(n);
+    const tc = await page.getTextContent();
+    // 같은 높이(y)의 글자 조각을 한 줄로 묶기
+    const lines = [];
+    let cur = null;
+    for (const it of tc.items) {
+      if (typeof it.str !== 'string') continue;
+      const x = it.transform[4], y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10;
+      if (!cur || Math.abs(y - cur.y) > h * 0.5) { if (cur) lines.push(cur); cur = { y, h, text: '', endX: null }; }
+      if (it.str) {
+        if (cur.endX != null && x - cur.endX > h * 0.18 && !/\s$/.test(cur.text) && !/^\s/.test(it.str)) cur.text += ' ';
+        cur.text += it.str; cur.endX = x + (it.width || 0);
+      }
+      if (it.hasEOL) { lines.push(cur); cur = null; }
+    }
+    if (cur) lines.push(cur);
+    let ls = lines.map(l => ({ y: l.y, h: l.h, text: l.text.replace(/\s+$/, '') })).filter(l => l.text.trim());
+    if (dropPageNums && ls.length) {
+      const isNum = t => PAGE_NUM_RE.some(re => re.test(t.trim()));
+      const top = ls.reduce((a, b) => (b.y > a.y ? b : a)), bottom = ls.reduce((a, b) => (b.y < a.y ? b : a));
+      ls = ls.filter(l => !((l === top || l === bottom) && isNum(l.text)));
+    }
+    // 화면상 줄바꿈은 이어 붙이고, 문단 사이(줄 간격이 넓은 곳)만 줄바꿈으로 남김
+    const gaps = []; for (let i = 1; i < ls.length; i++) gaps.push(Math.abs(ls[i - 1].y - ls[i].y));
+    const med = gaps.length ? gaps.slice().sort((a, b) => a - b)[Math.floor(gaps.length / 2)] : 0;
+    let out = '';
+    ls.forEach((l, i) => {
+      if (i === 0) { out = l.text.trim(); return; }
+      const gap = Math.abs(ls[i - 1].y - l.y);
+      const para = med && gap > med * 1.45;
+      out += para ? '\n' + l.text.trim() : (/\s$/.test(out) ? '' : ' ') + l.text.trim();
+    });
+    if (out) pages.push(out);
+  }
+  const text = pages.join('\n');
+  if (!text.trim()) throw new Error('이 PDF에서는 글자를 찾지 못했어요. 스캔한 이미지로 된 PDF일 수 있어요.');
+  return text;
+}
+/* 화면 아무 곳에나 PDF·텍스트 파일을 끌어다 놓으면 원문 가져오기 */
+document.addEventListener('dragover', e => { if (!document.querySelector('.dlg-back') && e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+document.addEventListener('drop', e => {
+  if (document.querySelector('.dlg-back') || !e.dataTransfer || !e.dataTransfer.files.length) return;
+  e.preventDefault();
+  const f = e.dataTransfer.files[0];
+  if (/\.gmw$/i.test(f.name)) { toast('프로젝트 파일은 상단의 불러오기로 열어 주세요'); return; }
+  openRawDialog(f);
+});
 function importRaw(text, mode) {
   const parts = splitSentences(text);
   commit(() => {
-    const rows = parts.map(t => Object.assign(newScript(null), { text: t }));
+    const rows = parts.map(t => Object.assign(newScript([]), { text: t }));
     if (mode === 'append' && P.rows.length) { P.rows.push(...rows); P.raw = P.raw ? P.raw + '\n\n' + text : text; }
     else { P.rows = rows; P.raw = text; ui.sel.clear(); }
   });
@@ -1957,16 +2110,8 @@ function searchListHTML() {
   return ui.search.hits.slice(0, 200).map(id => { const r = rowById(id); const t = r.t === 's' ? (r.text || r.memo) : r.title; return `<li data-go="${id}"><span class="tt">${esc(t || '(빈 칸)')}</span></li>`; }).join('');
 }
 function tocHTML() {
-  const items = [];
-  P.rows.forEach((r, i) => {
-    if (r.t === 'p') { const pt = P.ptypes.find(t => t.id === r.pt) || {}; items.push({ i, html: `<li data-go="${r.id}"><span class="dot" style="background:${esc(r.color || pt.color)}"></span><span class="tt">${esc(pt.name)} · ${esc(r.title || '제목 없음')}</span></li>` }); }
-  });
-  RUNS.forEach(run => {
-    const c = CAT.get(run.cat); const first = P.rows[run.first];
-    items.push({ i: run.first + run.d * 0.01, html: `<li data-go="${first.id}" class="${run.d ? 'sub' : ''}"><span class="dot" style="background:${esc(c.color)}"></span><span class="tt">${esc(c.name)} · ${esc((first.text || '').slice(0, 40))}</span><span class="n">${P.rows.slice(run.first, run.last + 1).filter(r => r.t === 's').length}</span></li>` });
-  });
-  items.sort((a, b) => a.i - b.i);
-  return items.length ? items.map(x => x.html).join('') : '<li class="emp">분류를 지정하거나 진행 요소를 넣으면 목차가 생겨요.</li>';
+  const items = P.rows.filter(r => r.t === 'h').map(r => `<li data-go="${r.id}"><span class="dot" style="background:var(--ink)"></span><span class="tt">${esc(r.title || '(제목 없는 구분선)')}</span></li>`);
+  return items.length ? items.join('') : '<li class="emp">본문의 + 버튼이나 ⋯ 메뉴에서 「목차 구분선」을 넣으면 여기에 목차가 생겨요.</li>';
 }
 function renderSidebar() {
   if (!ui.sideOpen) return;
@@ -1976,13 +2121,13 @@ function renderSidebar() {
   box.innerHTML = `
   <div class="sb-sec"><h4>목차</h4><ul class="toc">${tocHTML()}</ul></div>
   <div class="sb-sec"><h4>검색 결과</h4><ul class="toc" id="sbSearch">${searchListHTML()}</ul></div>
-  <div class="sb-sec"><h4>분류 <button class="add" data-sb="addcat">+ 분류 추가</button></h4><div class="catlist">${catsInTreeOrder().map(({ c, d }) => `
-    <div class="catitem${d ? ' child' : ''}" style="padding-left:${4 + d * 16}px" data-cat="${c.id}">
+  <div class="sb-sec"><h4>분류 <button class="add" data-sb="addcat">+ 분류 추가</button></h4><div class="catlist">${P.cats.map(c => `
+    <div class="catitem" data-cat="${c.id}">
       <button class="swb" style="background:${esc(c.color)}" data-sb="catcolor" data-tip="색상 바꾸기"></button>
       <input class="nm" value="${esc(c.name)}" data-sb="catname" spellcheck="false">
-      <button class="opt" data-sb="catmenu" data-tip="상위 분류 · 들여쓰기 · 이름 표시 · 삭제">⋯</button>
+      <button class="opt" data-sb="catmenu" data-tip="들여쓰기 · 이름 표시 · 삭제">⋯</button>
     </div>`).join('')}</div>
-    <p class="sb-note" style="margin-top:8px">분류는 본문 각 행의 ⋯ 메뉴에서 지정해요. 지정하면 막대가 생기고, 막대 가운데를 끌면 범위째 이동, 양 끝을 끌면 범위가 늘고 줄어요.</p></div>
+    <p class="sb-note" style="margin-top:8px">분류는 본문 각 행의 ⋯ 메뉴에서 켜고 꺼요. 한 스크립트에 여러 분류를 겹쳐 넣을 수 있고, 다른 범위를 감싸는 막대가 바깥쪽에 그려져요. 막대 가운데를 끌면 범위째 이동, 양 끝을 끌면 범위가 늘고 줄어요.</p></div>
   <div class="sb-sec"><h4>진행 요소 유형 <button class="add" data-sb="addpt">+ 유형 추가</button></h4><div class="catlist">${P.ptypes.map(t => `
     <div class="catitem" data-pt="${t.id}">
       <button class="swb" style="background:${esc(t.color)}" data-sb="ptcolor" data-tip="이 유형 전체 색상 바꾸기"></button>
@@ -2016,12 +2161,10 @@ $('#sidebarInner').addEventListener('click', e => {
   if (k === 'export') openSaveDialog();
   if (k === 'import') $('#btnOpen').click();
   if (k === 'raw') openRawDialog();
-  if (k === 'addcat') newCatForm([], at, '');
+  if (k === 'addcat') newCatForm([], at);
   if (k === 'catcolor') colorPop({ x: at.right + 6, y: at.top }, cat.color, c => c && commit(() => { cat.color = c; }));
   if (k === 'catmenu') {
     openMenu([
-      { label: '상위 분류', icon: ICO.sub, sub: () => [{ label: '없음 (독립 분류)', chk: !cat.parent, act: () => commit(() => { cat.parent = null; }) }, '-', ...catsInTreeOrder().filter(({ c }) => c.id !== cat.id && !chain(c.id).includes(cat.id)).map(({ c, d }) => ({ label: c.name, dot: c.color, indent: d, chk: cat.parent === c.id, act: () => commit(() => { cat.parent = c.id; }) }))] },
-      { label: '하위 분류 추가…', icon: ICO.plus, act: () => setTimeout(() => newCatForm([], at, cat.id), 0) },
       { label: '들여쓰기', icon: ICO.indent, sub: () => [0, 8, 16, 24, 32].map(v => ({ label: v ? `${v}px` : '없음', chk: (+cat.indent || 0) === v, act: () => commit(() => { cat.indent = v; }) })) },
       { label: cat.showName ? '이름 표시 끄기' : '막대 옆 이름 표시', icon: ICO.eye, act: () => commit(() => { cat.showName = !cat.showName; }) },
       '-',
@@ -2046,17 +2189,15 @@ $('#sidebarInner').addEventListener('change', e => {
 });
 $('#sidebarInner').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.target.blur(); });
 function deleteCat(cat) {
-  const kids = P.cats.filter(c => c.parent === cat.id);
-  const used = P.rows.filter(r => r.t === 's' && r.cat === cat.id).length;
+  const used = P.rows.filter(r => r.t === 's' && r.cats.includes(cat.id)).length;
   dialog({
     title: `「${cat.name}」 분류를 지울까요?`,
-    body: `<p>${used ? `이 분류가 지정된 스크립트 ${used}개는 ${cat.parent ? '상위 분류로' : '미분류로'} 돌아가요.` : '이 분류가 지정된 스크립트는 없어요.'}${kids.length ? ` 하위 분류 ${kids.length}개는 한 단계 위로 올라가요.` : ''}</p><p>실행 취소로 되돌릴 수 있어요.</p>`,
+    body: `<p>${used ? `이 분류가 지정된 스크립트 ${used}개에서 이 분류만 빠져요.` : '이 분류가 지정된 스크립트는 없어요.'}</p><p>실행 취소로 되돌릴 수 있어요.</p>`,
     buttons: [{ label: '취소', value: false }, { label: '삭제', cls: 'danger', value: true }],
   }).then(ok => {
     if (!ok) return;
     commit(() => {
-      P.rows.forEach(r => { if (r.t === 's') { if (r.cat === cat.id) r.cat = cat.parent || null; if (r.mc === cat.id) r.mc = null; } });
-      kids.forEach(c => { c.parent = cat.parent || null; });
+      P.rows.forEach(r => { if (r.t === 's') r.cats = r.cats.filter(c => c !== cat.id); });
       P.cats = P.cats.filter(c => c !== cat);
     });
   });
