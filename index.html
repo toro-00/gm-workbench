@@ -471,6 +471,10 @@ body.dragging-any .cat-add,body.resizing-row .cat-add{display:none}
 .help dt{font-weight:700;color:var(--ink);white-space:nowrap}
 .help dd{margin:0;color:var(--ink2)}
 .help-foot{margin:14px 0 0;font-size:12px;color:var(--muted)}
+
+/* 스크립트 글자 수 */
+.sh-script{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.char-count{font-size:11px;font-weight:500;letter-spacing:.02em;opacity:.5;white-space:nowrap;margin-right:10px;cursor:default}
 </style>
 </head>
 <body>
@@ -537,7 +541,7 @@ body.dragging-any .cat-add,body.resizing-row .cat-add{display:none}
 
       <section class="sheet" id="sheet">
         <div class="sheet-head" id="sheetHead">
-          <div class="sh-script">SCRIPT</div>
+          <div class="sh-script"><span>SCRIPT</span><span class="char-count" id="charCount"></span></div>
           <div class="sh-memo">GM MEMO</div>
         </div>
         <div class="rows" id="rows"></div>
@@ -838,7 +842,7 @@ function setSaveState(st, tip) {
   el.textContent = st === 'saving' ? '저장 중…' : st === 'error' ? '저장 오류' : '저장 완료';
   if (tip) el.dataset.tip = tip; else delete el.dataset.tip;
 }
-function touch() { dirty = true; setSaveState('saving'); clearTimeout(saveT); saveT = setTimeout(saveNow, 600); }
+function touch() { updCharCount(); dirty = true; setSaveState('saving'); clearTimeout(saveT); saveT = setTimeout(saveNow, 600); }
 function usedAtt() { const s = {}; P.rows.forEach(r => { if (r.t === 'p' && r.att && ATT[r.att]) s[r.att] = ATT[r.att]; }); return s; }
 function record() { return { id: P.id, project: JSON.parse(JSON.stringify(P)), attachments: Object.assign({}, ATT), savedAt: Date.now() }; }
 async function saveNow() {
@@ -925,6 +929,7 @@ function restoreFocus(fi) {
 }
 let rendering = false;
 function render(opt = {}) {
+  setTimeout(updCharCount, 0);
   const fi = opt.keepFocus !== false ? focusInfo() : null;
   computeRuns();
   rendering = true;
@@ -952,6 +957,12 @@ function renderTitle() {
   if (document.activeElement !== s && getText(s) !== P.meta.subtitle) s.textContent = P.meta.subtitle + (P.meta.subtitle.endsWith('\n') ? '\n' : '');
   $('#titlebox').dataset.align = P.meta.align; $('#titlebox').dataset.size = P.meta.size;
   document.title = (P.meta.title ? P.meta.title + ' · ' : '') + '스크립트 편집기';
+}
+function updCharCount() {
+  const el = $('#charCount'); if (!el || !P) return;
+  let n = 0, ns = 0; P.rows.forEach(r => { if (r.t === 's' && r.text) { n += r.text.length; ns += r.text.replace(/\s/g, '').length; } });
+  el.textContent = `스크립트 ${n.toLocaleString('ko-KR')}자`;
+  el.dataset.tip = `메모를 뺀 스크립트 글자 수 · 공백 포함 ${n.toLocaleString('ko-KR')}자 · 공백 제외 ${ns.toLocaleString('ko-KR')}자`;
 }
 function renderRaw() {
   $('#rawPanel').classList.toggle('open', ui.rawOpen);
@@ -2466,7 +2477,7 @@ function convertNames(text, pairs, opt) {
 function nameBox(box, onChange) {
   const S = P.settings;
   const draw = () => {
-    box.innerHTML = `<div class="nb-rows">${S.names.map((n, k) => `<div class="nb-row" data-k="${k}"><input type="text" class="nb-from" placeholder="${k === 0 ? 'ex) KPC' : k === 1 ? 'ex) 탐사자' : '찾을 단어'}" value="${esc(n.from)}" spellcheck="false"><span class="nb-arrow">→</span><input type="text" class="nb-to" placeholder="${k === 0 ? 'ex) 서한' : k === 1 ? 'ex) 해운' : '바꿀 이름'}" value="${esc(n.to)}" spellcheck="false">${S.names.length > 1 ? `<button type="button" class="nb-del" data-tip="이 칸 지우기">×</button>` : ''}</div>`).join('')}</div>
+    box.innerHTML = `<div class="nb-rows">${S.names.map((n, k) => `<div class="nb-row" data-k="${k}"><input type="text" class="nb-from" placeholder="${k === 0 ? 'ex) KPC' : k === 1 ? 'ex) 탐사자' : '찾을 단어'}" value="${esc(n.from)}" spellcheck="false"><span class="nb-arrow">→</span><input type="text" class="nb-to" placeholder="${k === 0 ? 'ex) 김땡땡' : k === 1 ? 'ex) 이땡땡' : '바꿀 이름'}" value="${esc(n.to)}" spellcheck="false">${S.names.length > 1 ? `<button type="button" class="nb-del" data-tip="이 칸 지우기">×</button>` : ''}</div>`).join('')}</div>
       <div class="nb-opts"><button type="button" class="btn nb-add">+ 칸 추가</button><label><input type="checkbox" class="nb-part" ${S.particles ? 'checked' : ''}> 은/는·이/가 같은 조사를 이름에 맞추기</label><label><input type="checkbox" class="nb-case" ${S.nameCase ? 'checked' : ''}> 대소문자 구분 없이 찾기 (kpc = KPC)</label></div>`;
   };
   draw();
@@ -2591,21 +2602,17 @@ function openSpellDialog() {
 
 /* ---------------- 사용법 ---------------- */
 const HELP = [
-  ['원문 가져오기', '원문을 붙여넣거나 PDF를 끌어다 놓으면 문장마다 스크립트로 나눠요. 아래 「이름 바꾸기」 칸에 KPC → 서한처럼 적고 「변환하기」를 누르면 조사까지 맞춰 바꿔요.'],
-  ['넣기', '행 사이에 마우스를 올리면 가운데에 +가 나와요. 스크립트·공백·목차 구분선·진행 요소 중에서 골라 넣어요.'],
-  ['고치기', '글자를 한 번 누르면 편집할 수 있어요. 편집 중에 글자 일부를 드래그해 고르면 「선택한 부분 분리」가 나와요.'],
-  ['옮기기', '글자를 잡고 바로 끌면 행이 옮겨져요. Ctrl·Shift+클릭으로 여러 행을 골라 함께 옮길 수 있어요. 메모 칸에 놓으면 메모로 들어가요.'],
-  ['분류 막대', '행 왼쪽 막대 자리의 +나 ⋯ 메뉴로 분류를 켜고 꺼요. 막대 가운데를 끌면 이동, 끝을 끌면 늘이고 줄여요. 막대를 한 번 누르면 지우기·색 바꾸기가 나와요. 같은 분류를 겹쳐 하나 더 넣을 수도 있어요.'],
-  ['메모', '메모 칸의 ⋯이나 우클릭으로 메모 색을 정해요. 색 막대 끝을 끌어 범위를 바꿔요.'],
-  ['우클릭', '스크립트·메모·구분선·진행 요소 어디서나 우클릭하면 ⋯ 메뉴가 그 자리에 열려요.'],
-  ['Roll20', '상단 스위치를 켜면 모든 스크립트 앞에 /desc가 붙어요. /desc를 눌러 행마다 고치거나 뺄 수 있어요.'],
-  ['검사', '「맞춤법 검사」로 띄어쓰기와 자주 틀리는 말을 간단히 찾아요. 완벽하지 않으니 마지막엔 직접 읽어 봐 주세요.'],
-  ['저장', '작업은 이 브라우저에 자동 저장돼요. 「저장 · 내보내기」로 .gmw 파일을 백업해 두고, 「불러오기」로 다른 컴퓨터에서 열어요.'],
-  ['단축키', 'Ctrl+Z 실행 취소 · Ctrl+Y 다시 실행 · Esc 선택 해제 · Enter 검색 다음 결과'],
+  ['시작', '「원문 가져오기」에 시나리오를 붙여넣거나 PDF 파일을 끌어다 놓으면, 문장마다 한 줄씩 나뉘어요.'],
+  ['이름 바꾸기', '「KPC → 김땡땡」처럼 적고 「변환하기」를 누르면 원문 속 이름이 바뀌어요.'],
+  ['고치기·옮기기', '글자를 누르면 고칠 수 있어요. 글자를 꾹 잡고 끌면 줄이 옮겨져요.'],
+  ['추가', '줄과 줄 사이에 마우스를 올리면 나오는 +로 새 줄, 빈칸, 목차, BGM·맵 같은 진행 요소를 넣어요.'],
+  ['분류', '줄 왼쪽의 작은 +로 색 막대를 붙여요. 막대는 끌어서 옮기고, 끝을 끌어 늘이거나 줄여요.'],
+  ['더 많은 기능', '⋯ 단추나 마우스 오른쪽 클릭으로 열어요.'],
+  ['저장', '자동으로 저장돼요. 다른 컴퓨터로 옮길 때는 「저장 · 내보내기」로 파일을 받아 두세요.'],
 ];
 function openHelp() {
   const body = document.createElement('div');
-  body.innerHTML = `<dl class="help">${HELP.map(([h, t]) => `<dt>${esc(h)}</dt><dd>${esc(t)}</dd>`).join('')}</dl><p class="help-foot">이 창은 상단의 <b>?</b> 단추로 언제든 다시 열 수 있어요.</p>`;
+  body.innerHTML = `<dl class="help">${HELP.map(([h, t]) => `<dt>${esc(h)}</dt><dd>${esc(t)}</dd>`).join('')}</dl><p class="help-foot">위쪽의 <b>?</b> 단추로 언제든 다시 볼 수 있어요.</p>`;
   dialog({ title: '사용법', body, wide: true, buttons: [{ label: '시작하기', cls: 'primary', value: 'ok' }] });
 }
 $('#btnHelp').onclick = openHelp;
@@ -2771,13 +2778,9 @@ function renderSidebar() {
     <div class="sb-btns"><button class="btn" data-sb="export">프로젝트 파일 내보내기</button><button class="btn" data-sb="import">불러오기</button><button class="btn" data-sb="raw">원문 가져오기</button></div>
   </div>
   <div class="sb-credit">
-    <p>이 사이트는 Anthropic의 AI인 <b>Claude</b>와 함께 코딩해서(AI 바이브 코딩) 만들었어요.</p>
-    <p><b>글꼴</b> · 기기에 설치된 글꼴을 쓰며 따로 내려받지 않아요.</p>
-    <ul>
-      <li>본문: Pretendard (SIL Open Font License 1.1). 없으면 Noto Sans KR (SIL OFL 1.1), 맑은 고딕·Apple SD 산돌고딕 Neo (운영체제 기본 글꼴)</li>
-      <li>제목: Noto Serif KR (SIL OFL 1.1). 없으면 나눔명조 (SIL OFL 1.1), 바탕·AppleMyungjo (운영체제 기본 글꼴)</li>
-    </ul>
-    <p><b>PDF 읽기</b> · pdf.js (Mozilla, Apache License 2.0)</p>
+    <p>이 사이트는 AI 바이브 코딩으로 만들었어요.</p>
+    <p><b>글꼴</b> Pretendard · Noto Sans KR · Noto Serif KR · 나눔명조 (SIL OFL 1.1)</p>
+    <p><b>PDF 읽기</b> pdf.js (Apache 2.0)</p>
   </div>`;
   box.scrollTop = scroll;
 }
