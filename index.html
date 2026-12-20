@@ -2477,7 +2477,7 @@ function convertNames(text, pairs, opt) {
 function nameBox(box, onChange) {
   const S = P.settings;
   const draw = () => {
-    box.innerHTML = `<div class="nb-rows">${S.names.map((n, k) => `<div class="nb-row" data-k="${k}"><input type="text" class="nb-from" placeholder="${k === 0 ? 'ex) KPC' : k === 1 ? 'ex) 탐사자' : '찾을 단어'}" value="${esc(n.from)}" spellcheck="false"><span class="nb-arrow">→</span><input type="text" class="nb-to" placeholder="${k === 0 ? 'ex) 김땡땡' : k === 1 ? 'ex) 이땡땡' : '바꿀 이름'}" value="${esc(n.to)}" spellcheck="false">${S.names.length > 1 ? `<button type="button" class="nb-del" data-tip="이 칸 지우기">×</button>` : ''}</div>`).join('')}</div>
+    box.innerHTML = `<div class="nb-rows">${S.names.map((n, k) => `<div class="nb-row" data-k="${k}"><input type="text" class="nb-from" placeholder="${k === 0 ? 'ex) KPC' : k === 1 ? 'ex) 탐사자' : '찾을 단어'}" value="${esc(n.from)}" spellcheck="false"><span class="nb-arrow">→</span><input type="text" class="nb-to" placeholder="${k === 0 ? 'ex) 서한' : k === 1 ? 'ex) 해운' : '바꿀 이름'}" value="${esc(n.to)}" spellcheck="false">${S.names.length > 1 ? `<button type="button" class="nb-del" data-tip="이 칸 지우기">×</button>` : ''}</div>`).join('')}</div>
       <div class="nb-opts"><button type="button" class="btn nb-add">+ 칸 추가</button><label><input type="checkbox" class="nb-part" ${S.particles ? 'checked' : ''}> 은/는·이/가 같은 조사를 이름에 맞추기</label><label><input type="checkbox" class="nb-case" ${S.nameCase ? 'checked' : ''}> 대소문자 구분 없이 찾기 (kpc = KPC)</label></div>`;
   };
   draw();
@@ -2603,7 +2603,7 @@ function openSpellDialog() {
 /* ---------------- 사용법 ---------------- */
 const HELP = [
   ['시작', '「원문 가져오기」에 시나리오를 붙여넣거나 PDF 파일을 끌어다 놓으면, 문장마다 한 줄씩 나뉘어요.'],
-  ['이름 바꾸기', '「KPC → 김땡땡」처럼 적고 「변환하기」를 누르면 원문 속 이름이 바뀌어요.'],
+  ['이름 바꾸기', '「KPC → 크툴루」, 「탐사자 → 니알라토텝」처럼 적고 「변환하기」를 누르면 원문 속 이름이 바뀌어요.'],
   ['고치기·옮기기', '글자를 누르면 고칠 수 있어요. 글자를 꾹 잡고 끌면 줄이 옮겨져요.'],
   ['추가', '줄과 줄 사이에 마우스를 올리면 나오는 +로 새 줄, 빈칸, 목차, BGM·맵 같은 진행 요소를 넣어요.'],
   ['분류', '줄 왼쪽의 작은 +로 색 막대를 붙여요. 막대는 끌어서 옮기고, 끝을 끌어 늘이거나 줄여요.'],
@@ -2635,7 +2635,7 @@ function openSaveDialog() {
   const body = document.createElement('div');
   const lastExp = +(localStorage.getItem('gmw-exp-' + P.id) || 0);
   body.innerHTML = `<p><b>자동 저장:</b> ${st === 'error' ? '<span style="color:var(--danger)">저장 오류 — 지금 파일로 내보내 두세요.</span>' : '이 브라우저 안에 자동으로 저장되고 있어요. 새로고침해도 그대로 남아요.'}</p>
-    <div class="fld">파일 이름에 붙일 문구 (선택)<input type="text" id="sfx" placeholder="ex) 크툴루의 부름 OOO시나리오" value="${esc(P.settings.suffix || '')}"></div>
+    <div class="fld">파일 이름에 붙일 문구 (선택)<input type="text" id="sfx" placeholder="ex) 서한해운" value="${esc(P.settings.suffix || '')}"></div>
     <div class="fname">저장될 파일: <b id="fnPrev"></b></div>
     <div class="note">브라우저 데이터를 지우면 자동 저장본도 사라질 수 있어요. 중요한 작업은 프로젝트 파일(.gmw)로 내보내 따로 보관하세요. ${window.showSaveFilePicker ? '내보내기를 누르면 저장할 위치와 이름을 고르는 창이 떠요.' : '이 브라우저에서는 기본 다운로드 폴더에 저장돼요. (Chrome·Edge에서는 저장할 위치를 고를 수 있어요.)'} 다른 컴퓨터에서 불러오기로 열 수 있어요.<br>마지막 내보내기: ${lastExp ? new Date(lastExp).toLocaleString('ko-KR') : '아직 없음'}</div>`;
   const upd = () => { body.querySelector('#fnPrev').textContent = fileName(body.querySelector('#sfx').value); };
