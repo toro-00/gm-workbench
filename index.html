@@ -429,6 +429,9 @@ html[data-theme="dark"] .desc.custom{background:rgba(120,160,210,.16);color:#9cc
 .pill.on{background:var(--head-bg);color:var(--head-ink);border-color:var(--head-bg)}
 .setrow input[type=text]{width:110px;height:26px;border:1px solid var(--line);border-radius:5px;background:var(--surface2);color:var(--ink);padding:0 7px;font:12px ui-monospace,Consolas,monospace}
 .sb-note{font-size:12px;color:var(--muted);line-height:1.6;background:var(--surface2);border-radius:6px;padding:8px 10px}
+.sb-credit{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.65;color:var(--muted)}
+.sb-credit p{margin:0 0 6px}.sb-credit b{color:var(--ink2);font-weight:600}
+.sb-credit ul{margin:0 0 8px;padding-left:16px}.sb-credit li{margin-bottom:3px}
 .sb-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .fsval{min-width:34px;text-align:center;font-size:12px;color:var(--ink2)}
 
@@ -439,6 +442,29 @@ html[data-theme="dark"] .desc.custom{background:rgba(120,160,210,.16);color:#9cc
 body.dragging-any,body.dragging-any *{cursor:grabbing!important;user-select:none!important}
 body.resizing-col,body.resizing-col *{cursor:col-resize!important;user-select:none!important}
 body.resizing-row,body.resizing-row *{cursor:ns-resize!important;user-select:none!important}
+
+/* 행 왼쪽 막대 자리 + */
+.cat-add{position:absolute;z-index:16;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;border:1.5px solid var(--ink2);background:var(--surface);color:var(--ink);font-size:12px;line-height:11px;padding:0;cursor:pointer;display:none;align-items:center;justify-content:center;font-weight:700}
+.cat-add.on{display:inline-flex}
+.cat-add:hover{background:var(--head-bg);color:var(--head-ink);border-color:var(--head-bg)}
+body.dragging-any .cat-add,body.resizing-row .cat-add{display:none}
+/* 끌어서 메모로 보낼 칸 */
+.c-memo.drop-target{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.c-memo.memo-dragging .m{opacity:.35}
+.row.s .tx .t:not(:focus),.row.s .m:not(:focus){cursor:grab}
+
+/* 맞춤법 검사 */
+.sp-note{font-size:12.5px;line-height:1.6;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.sp-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.sp-list{list-style:none;margin:0;padding:0;max-height:min(52vh,520px);overflow:auto;border:1px solid var(--line);border-radius:8px}
+.sp-list li{padding:7px 10px;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.55}
+.sp-list li:last-child{border-bottom:0}
+.sp-list label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.sp-n{flex:none;color:var(--muted);font-size:12px;min-width:3.2em;padding-top:1px}
+.sp-ctx del{color:var(--danger,#b33);text-decoration:line-through;background:color-mix(in srgb,#c0453a 10%,transparent);border-radius:3px;padding:0 1px}
+.sp-ctx ins{color:var(--accent);text-decoration:none;font-weight:700;background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:3px;padding:0 1px;margin-left:2px}
+.sp-why{display:block;margin-left:calc(3.2em + 30px);font-size:11.5px;color:var(--muted)}
+.sp-none{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -476,6 +502,7 @@ body.resizing-row,body.resizing-row *{cursor:ns-resize!important;user-select:non
         <button class="tb2" id="btnSplitSel" data-tip="본문에서 드래그해 고른 부분을 별도 스크립트로 분리">분리</button>
       </div>
       <div class="toolbar-right">
+        <button class="tb2" id="btnSpell" data-tip="띄어쓰기 · 자주 틀리는 말 간단 검사">맞춤법 검사</button>
         <button class="tb2" id="btnNames" data-tip="kpc·탐사자 같은 단어를 이름으로 바꾸기 (조사 맞춤)">이름 바꾸기</button>
         <button class="tb2" id="btnRaw" data-tip="원문을 붙여넣어 스크립트로 분리">원문 가져오기</button>
         <button class="ib sm" id="btnResetCopy" data-tip="복사 표시 모두 초기화" aria-label="복사 표시 초기화"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/><path d="M3 3l18 18" class="slash"/></svg></button>
@@ -510,6 +537,7 @@ body.resizing-row,body.resizing-row *{cursor:ns-resize!important;user-select:non
         <div class="memo-resizer" id="memoResizer" data-tip="드래그해 메모 너비 조절"></div>
         <div class="drop-ind" id="dropInd"></div>
         <div class="gap-line" id="gapLine"></div>
+        <button class="cat-add" id="catAdd" data-tip="분류 막대 추가 · 빼기" aria-label="분류 막대 추가">+</button>
         <button class="gap-plus" id="gapPlus" data-tip="여기에 넣기 (스크립트 · 공백 · 목차 구분선 · 진행 요소)" aria-label="여기에 넣기">+</button>
         <div class="sheet-tail" id="sheetTail"></div>
       </section>
@@ -825,7 +853,7 @@ function rowIndentPx(r, i) {
   const lw = 12;
   let extra = 0;
   if (r.t === 's') r.cats.forEach(c => { const cc = CAT.get(c); if (cc) extra = Math.max(extra, +cc.indent || 0); });
-  return 10 + (COVER[i] + 1) * lw + extra;
+  return 18 + (COVER[i] + 1) * lw + extra;
 }
 function descFor(r) { return r.dc != null ? r.dc : P.settings.desc; }
 function rowHTML(r, i) {
@@ -1668,6 +1696,11 @@ rowsEl.addEventListener('pointerdown', e => {
   const rowEl = e.target.closest('.row'); if (!rowEl) return;
   if (e.target.closest('.bgrip')) { startBlankResize(rowEl, e); return; }
   const onCopy = !!e.target.closest('.copy');
+  // 편집 중이 아닌 본문·메모 글자: 끌면 바로 이동, 그냥 누르면 그 자리에 커서
+  const ed = e.target.closest('.row.s .t, .row.s .m');
+  if (ed && ed !== document.activeElement && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && e.detail <= 1 && !(ed.classList.contains('m') && !getText(ed).trim())) {
+    pressOnText(rowEl, ed, e); return;
+  }
   if (!onCopy && e.target.closest('[data-act],[contenteditable="plaintext-only"],.tx,a,input')) return;
   if (e.target.closest('.c-memo') && rowEl.querySelector('.m')) return;   // 메모 칸은 편집 영역
   // 행의 빈 자리(또는 복사 아이콘): 클릭 = 선택(복사), 끌기 = 이동
@@ -1684,6 +1717,72 @@ rowsEl.addEventListener('pointerdown', e => {
   };
   document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp);
 });
+
+function pressOnText(rowEl, ed, e) {
+  e.preventDefault();
+  const id = rowEl.dataset.id, isMemo = ed.classList.contains('m');
+  const sx = e.clientX, sy = e.clientY;
+  const onMove = ev => {
+    if (!dragState && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 5) {
+      const ae = document.activeElement; if (ae && ae.isContentEditable) ae.blur();
+      if (isMemo) beginMemoDrag(id, ev); else beginRowDrag(id, ev);
+    }
+    if (dragState) { lastPointer = ev; dragState.move(ev); }
+  };
+  const onUp = ev => {
+    document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp);
+    if (dragState) { dragState.end(ev); return; }
+    caretAtPoint(ed, ev.clientX, ev.clientY);
+  };
+  document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp);
+}
+function caretAtPoint(el, x, y) {
+  if (!el.isConnected) return;
+  el.focus({ preventScroll: true });
+  let node = null, off = 0;
+  if (document.caretPositionFromPoint) { const cp = document.caretPositionFromPoint(x, y); if (cp) { node = cp.offsetNode; off = cp.offset; } }
+  else if (document.caretRangeFromPoint) { const cr = document.caretRangeFromPoint(x, y); if (cr) { node = cr.startContainer; off = cr.startOffset; } }
+  const sel = getSelection();
+  if (node && el.contains(node)) { const r = document.createRange(); r.setStart(node, off); r.collapse(true); sel.removeAllRanges(); sel.addRange(r); }
+  else setCaret(el, getText(el).length);
+}
+/* 끌어 놓을 메모 칸 찾기 (스크립트 행의 메모 칸) */
+function memoTargetAt(ev, exclude) {
+  const el = document.elementFromPoint(ev.clientX, ev.clientY);
+  const cell = el && el.closest && el.closest('.row.s .c-memo'); if (!cell) return null;
+  const id = cell.closest('.row').dataset.id;
+  return exclude && exclude.has(id) ? null : id;
+}
+function markMemoTarget(id) {
+  $$('.c-memo.drop-target').forEach(x => x.classList.remove('drop-target'));
+  if (id) { const c = rowsEl.querySelector(`.row[data-id="${CSS.escape(id)}"] .c-memo`); c && c.classList.add('drop-target'); }
+}
+/* 메모를 끌어 다른 메모 칸이나 스크립트 사이로 보내기 */
+function beginMemoDrag(id, e) {
+  const src = rowById(id); if (!src) return;
+  const text = src.memo;
+  rowEls().forEach(el => { if (el.dataset.id === id) el.querySelector('.c-memo').classList.add('memo-dragging'); });
+  document.body.classList.add('dragging-any'); hideGap(); hideSelPop(); closeMenus(0);
+  let tgt = null, gap = null;
+  const memoX = () => sheet.getBoundingClientRect().left + sheet.clientWidth - parseFloat(getComputedStyle(sheet).getPropertyValue('--memow'));
+  dragState = {
+    kind: 'memo',
+    move(ev) {
+      ghostAt(ev, '메모: ' + text.split('\n')[0].slice(0, 40));
+      tgt = memoTargetAt(ev, new Set([id])); markMemoTarget(tgt);
+      if (tgt) { gap = null; hideInd(); return; }
+      if (ev.clientX < memoX()) { gap = gapAt(ev.clientY); showInd(gap, ctxDepth(contextAt(P.rows, gap, gap))); }
+      else { gap = null; hideInd(); }
+    },
+    end() {
+      cleanupDrag();
+      if (tgt) { commit(() => { const t = rowById(tgt); t.memo = joinMemo(t.memo, text); src.memo = ''; }); toast('메모를 옮겼어요 · Ctrl+Z로 되돌리기'); }
+      else if (gap != null) { commit(() => { const nr = newScript(contextAt(P.rows, gap, gap)); nr.text = text; P.rows.splice(gap, 0, nr); src.memo = ''; }); toast('메모를 스크립트로 옮겼어요 · Ctrl+Z로 되돌리기'); }
+    },
+  };
+  lastPointer = e; dragState.move(e);
+  autoScrollRAF = requestAnimationFrame(autoScroll);
+}
 function startBlankResize(rowEl, e) {
   e.preventDefault(); e.stopPropagation();
   const r = rowById(rowEl.dataset.id); if (!r) return;
@@ -1706,11 +1805,14 @@ function beginRowDrag(id, e) {
   document.body.classList.add('dragging-any'); hideGap(); hideSelPop();
   const first = rowById(ids[0]);
   const label = ids.length > 1 ? `${ids.length}개 행 이동` : (first.t === 's' ? (first.text || '(빈 스크립트)') : first.t === 'p' ? (first.title || '진행 요소') : '공백');
-  let gap = null;
+  let gap = null, tgt = null;
+  const allScripts = ids.every(x => rowById(x).t === 's');
   dragState = {
     kind: 'row',
     move(ev) {
       ghostAt(ev, label);
+      tgt = allScripts ? memoTargetAt(ev, set) : null; markMemoTarget(tgt);
+      if (tgt) { gap = null; hideInd(); ghostAt(ev, label + ' → 메모로'); return; }
       gap = gapAt(ev.clientY);
       // 표시: 놓을 자리의 분류 깊이에 맞춰 선 시작점을 들여씀
       const rest = P.rows.filter(r => !set.has(r.id));
@@ -1720,7 +1822,11 @@ function beginRowDrag(id, e) {
     },
     end() {
       cleanupDrag();
-      if (gap != null) moveRows(ids, gap, 'adopt');
+      if (tgt) {
+        const moved = ids.map(rowById).map(r => joinMemo(r.text, r.memo)).filter(Boolean).join('\n');
+        commit(() => { const t = rowById(tgt); t.memo = joinMemo(t.memo, moved); P.rows = P.rows.filter(r => !set.has(r.id)); ids.forEach(x => { ui.sel.delete(x); delete P.copied[x]; }); });
+        toast(`스크립트 ${ids.length}개를 메모로 옮겼어요 · Ctrl+Z로 되돌리기`);
+      } else if (gap != null) moveRows(ids, gap, 'adopt');
     },
   };
   lastPointer = e; dragState.move(e);
@@ -1732,13 +1838,19 @@ function cleanupDrag() {
   document.body.classList.remove('dragging-any', 'resizing-row');
   rowEls().forEach(el => el.classList.remove('dragging'));
   $$('.bar.active,.bar.moving').forEach(b => b.classList.remove('active', 'moving'));
+  markMemoTarget(null); $$('.memo-dragging').forEach(x => x.classList.remove('memo-dragging'));
 }
 
 /* ---- 분류 막대: 가운데 끌기 = 범위째 이동, 양 끝 끌기 = 범위 조절 ---- */
 barsEl.addEventListener('pointerdown', e => {
   const bar = e.target.closest('.bar'); if (!bar || e.button !== 0) return;
   e.preventDefault(); e.stopPropagation();
-  if (bar.dataset.mrun != null) { const m = MRUNS[+bar.dataset.mrun]; const md = e.target.classList.contains('t') ? 'top' : e.target.classList.contains('b') ? 'bottom' : null; if (m && md) startMemoBarDrag(m, md, bar, e); return; }
+  if (bar.dataset.mrun != null) {
+    const m = MRUNS[+bar.dataset.mrun]; const md = e.target.classList.contains('t') ? 'top' : e.target.classList.contains('b') ? 'bottom' : null;
+    if (m && md) startMemoBarDrag(m, md, bar, e);
+    else if (m) { const up = ev => { document.removeEventListener('pointerup', up); if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 4) memoBarMenu(m, { x: ev.clientX + 4, y: ev.clientY + 4 }); }; document.addEventListener('pointerup', up); }
+    return;
+  }
   const run = RUNS[+bar.dataset.run]; if (!run) return;
   const mode = e.target.classList.contains('t') ? 'top' : e.target.classList.contains('b') ? 'bottom' : 'move';
   const sx = e.clientX, sy = e.clientY;
@@ -1750,7 +1862,7 @@ barsEl.addEventListener('pointerdown', e => {
   };
   const onUp = ev => {
     document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp);
-    if (dragState) dragState.end(ev); else bar.classList.remove('active');
+    if (dragState) dragState.end(ev); else { bar.classList.remove('active'); barMenu(run, { x: ev.clientX + 4, y: ev.clientY + 4 }); }
   };
   document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp);
 });
@@ -1861,6 +1973,56 @@ function startBarDrag(run, mode, bar, e) {
   autoScrollRAF = requestAnimationFrame(autoScroll);
 }
 
+
+/* 막대를 한 번 누르면: 지우기 · 색 바꾸기 */
+function barMenu(run, at) {
+  const c = CAT.get(run.cat); if (!c) return;
+  const n = P.rows.slice(run.first, run.last + 1).filter(r => r.t === 's' && r.cats.includes(run.cat)).length;
+  openMenu([
+    { header: `${c.name} · ${n}행` },
+    { label: '이 막대 지우기', icon: ICO.trash, danger: true, act: () => { commit(() => { for (let i = run.first; i <= run.last; i++) { const r = P.rows[i]; if (r.t === 's') r.cats = r.cats.filter(x => x !== run.cat); } }); toast(`「${c.name}」 막대를 지웠어요 · Ctrl+Z로 되돌리기`); } },
+    { label: '색 바꾸기…', dot: c.color, act: () => setTimeout(() => colorPop(at, c.color, col => commit(() => { c.color = col; })), 0) },
+  ], at);
+}
+function memoBarMenu(m, at) {
+  openMenu([
+    { header: '메모 색' },
+    { label: '이 메모 색 지우기', icon: ICO.trash, danger: true, act: () => commit(() => { for (let i = m.first; i <= m.last; i++) { const r = P.rows[i]; if (r.t === 's' && r.mcol === m.color) r.mcol = null; } }) },
+    { label: '색 바꾸기…', dot: m.color, act: () => setTimeout(() => colorPop(at, m.color, col => commit(() => { for (let i = m.first; i <= m.last; i++) { const r = P.rows[i]; if (r.t === 's' && r.mcol === m.color) r.mcol = col; } })), 0) },
+  ], at);
+}
+barsEl.addEventListener('contextmenu', e => {
+  const bar = e.target.closest('.bar'); if (!bar) return;
+  e.preventDefault();
+  const at = { x: e.clientX + 4, y: e.clientY + 4 };
+  if (bar.dataset.mrun != null) { const m = MRUNS[+bar.dataset.mrun]; m && memoBarMenu(m, at); }
+  else { const run = RUNS[+bar.dataset.run]; run && barMenu(run, at); }
+});
+/* 행 왼쪽 막대 자리의 + : 바로 분류 켜고 끄기 */
+const catAdd = $('#catAdd'); let catAddRow = null;
+sheet.addEventListener('mousemove', e => {
+  if (dragState || e.buttons || e.target.closest('.bar,.menu')) { if (e.target !== catAdd) catAdd.classList.remove('on'); return; }
+  if (e.target === catAdd) return;
+  const rowEl = e.target.closest('.row.s'); const sr = sheet.getBoundingClientRect();
+  const x = e.clientX - sr.left;
+  if (!rowEl) { catAdd.classList.remove('on'); catAddRow = null; return; }
+  const i = idx(rowEl.dataset.id); if (i < 0) return;
+  const ind = rowIndentPx(P.rows[i], i);
+  if (x < 40 || x > 44 + ind + 8) { catAdd.classList.remove('on'); catAddRow = null; return; }
+  catAddRow = rowEl.dataset.id;
+  catAdd.style.left = (44 + 4 + (COVER[i] + 1) * 12) + 'px';
+  catAdd.style.top = (rowsEl.offsetTop + rowEl.offsetTop + 9 + (parseFloat(getComputedStyle(rowEl).fontSize) * 1.65) / 2) + 'px';
+  catAdd.classList.add('on');
+});
+sheet.addEventListener('mouseleave', () => catAdd.classList.remove('on'));
+catAdd.addEventListener('click', e => {
+  e.stopPropagation();
+  const row = catAddRow && rowById(catAddRow); if (!row) return;
+  const r = catAdd.getBoundingClientRect();
+  const at = { x: r.left, y: r.bottom + 4 };
+  openMenu(catSubmenu(targetIdsFor(row), at), at, { onClose: () => catAdd.classList.remove('on') });
+});
+
 /* ---- 행 사이 + 버튼 (스크립트 칸 가운데) ---- */
 const gapPlus = $('#gapPlus'), gapLine = $('#gapLine'); let gapPlusAt = null, gapMenuOpen = false;
 function hideGap() { if (gapMenuOpen) return; gapPlus.classList.remove('on'); gapLine.classList.remove('on'); gapPlusAt = null; }
@@ -1933,6 +2095,7 @@ $('#btnSplitSel').onclick = () => { const ts = currentTextSel(); if (ts) splitTe
 $('#selPopSplit').onclick = () => { const ts = currentTextSel() || ui.textSel; if (ts) splitText(ts.id, ts.s, ts.e); };
 $('#btnRaw').onclick = () => openRawDialog();
 $('#btnNames').onclick = openNameDialog;
+$('#btnSpell').onclick = openSpellDialog;
 $('#btnResetCopy').onclick = () => { if (!Object.keys(P.copied).length) { toast('복사 표시가 없어요'); return; } resetCopied(); toast('복사 표시를 모두 지웠어요'); };
 $('#rawToggle').onclick = () => { ui.rawOpen = !ui.rawOpen; saveUi(); renderRaw(); scheduleBars(); };
 $('#btnNew').onclick = () => { const id = uid(); window.open(location.pathname + '?p=' + encodeURIComponent(id) + '&new=1', '_blank'); };
@@ -2164,44 +2327,109 @@ function importRaw(text, mode) {
 
 /* ---------------- 이름 바꾸기 (KPC·PC 등) ---------------- */
 /* 받침이 있는지: 한글은 글자로, 숫자·영문은 읽는 소리로 판단. 받침 'ㄹ'이면 'l' */
+// 이름 끝소리: 'yes' 받침 있음, 'l' ㄹ받침, 'none' 받침 없음, null 알 수 없음
 function finalSound(name) {
-  const t = String(name).replace(/[\s"'”’)\]}」』〉》】）.,!?…~]+$/, '');
+  const t = String(name).replace(/[^0-9A-Za-z\uAC00-\uD7A3]+$/, '');
   const ch = t.slice(-1); if (!ch) return null;
   const c = ch.charCodeAt(0);
   if (c >= 0xAC00 && c <= 0xD7A3) { const j = (c - 0xAC00) % 28; return j === 0 ? 'none' : j === 8 ? 'l' : 'yes'; }
   if (/[0-9]/.test(ch)) return { 0: 'yes', 1: 'l', 3: 'yes', 6: 'yes', 7: 'l', 8: 'l' }[ch] || 'none';
-  if (/[a-z]/i.test(ch)) { const k = ch.toLowerCase(); return k === 'l' || k === 'r' ? 'l' : (k === 'm' || k === 'n') ? 'yes' : 'none'; }
+  if (/[A-Za-z]/.test(ch)) {
+    const w = (t.match(/[A-Za-z]+$/) || [''])[0];
+    // 약어(KPC, NPC, L)는 알파벳 이름으로 읽음: 엘·알은 ㄹ, 엠·엔은 받침
+    if (w.length <= 4 && w === w.toUpperCase()) { const k = ch.toLowerCase(); return (k === 'l' || k === 'r') ? 'l' : (k === 'm' || k === 'n') ? 'yes' : 'none'; }
+    const s = w.toLowerCase();
+    if (/l$/.test(s)) return 'l';
+    if (/(m|n|ng)$/.test(s)) return 'yes';
+    // Bob(밥)·Jack(잭)·Pat(팻)처럼 짧은 모음 + p·t·k·b 로 끝나면 받침
+    if (/(^|[^aeiou])[aeiou](p|t|k|b|ck|pp|tt|bb)$/.test(s)) return 'yes';
+    return 'none';
+  }
   return null;   // 알 수 없으면 조사는 그대로
 }
-/* [받침 있을 때, 받침 없을 때] — 긴 것부터 맞춤 */
-const PARTICLES = [['이었', '였'], ['이에요', '예요'], ['이라고', '라고'], ['이라는', '라는'], ['이라면', '라면'], ['이라서', '라서'], ['이라도', '라도'], ['이지만', '지만'], ['이나마', '나마'], ['이든지', '든지'], ['이든', '든'], ['이란', '란'], ['이랑', '랑'], ['이나', '나'], ['이며', '며'], ['이여', '여'], ['으로', '로'], ['은', '는'], ['을', '를'], ['과', '와'], ['아', '야'], ['이야', '야'], ['이', '가']];
+/* [받침 있을 때, 받침 없을 때] — 긴 것부터 맞춤. 서술격 조사(이다)도 포함 */
+const PARTICLES = [
+  ['이었', '였'], ['이에요', '예요'], ['이세요', '세요'], ['이셨', '셨'], ['이라고', '라고'], ['이라는', '라는'], ['이라면', '라면'], ['이라서', '라서'],
+  ['이라도', '라도'], ['이라', '라'], ['이지만', '지만'], ['이나마', '나마'], ['이든지', '든지'], ['이든', '든'], ['이란', '란'], ['이랑', '랑'],
+  ['이니까', '니까'], ['이네', '네'], ['이지', '지'], ['이고', '고'], ['이면', '면'], ['이다', '다'], ['이나', '나'], ['이며', '며'], ['이여', '여'],
+  ['으로서', '로서'], ['으로써', '로써'], ['으로부터', '로부터'], ['으로', '로'], ['은', '는'], ['을', '를'], ['과', '와'], ['아', '야'], ['이야', '야'], ['이', '가'],
+];
 const PFORMS = [...new Set(PARTICLES.flat())].sort((a, b) => b.length - a.length);
+// 조사 뒤에 붙어도 되는 말 (kpc와는, kpc로부터, kpc이랑도…)
+const PCONT = ['에게', '에서', '부터', '까지', '처럼', '조차', '마저', '은', '는', '도', '만', '요', '의'];
+// 이름과 조사 사이가 띄어져 있어도 조사로 보는 것 (PDF 줄바꿈 등으로 "kpc 가"처럼 된 경우)
+// 뒤에 어미가 바로 붙는 것 (kpc였다, kpc셨다)
+const POPEN = new Set(['이었', '였', '이셨', '셨']);
+const PSPACE = new Set(['가', '은', '는', '을', '를', '과', '와', '으로', '로']);
+const NM_CLOSE = /^['"’”」』)\]》〉】]*/;
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const isHangul = ch => !!ch && /[\uAC00-\uD7A3\u3131-\u318E]/.test(ch);
+function particleAt(text, k, spaced) {
+  // text[k..]에서 조사를 찾음. 반환: {pt, len} 또는 null
+  for (const f of PFORMS) {
+    if (!text.startsWith(f, k)) continue;
+    if (spaced && !PSPACE.has(f)) continue;
+    let e = k + f.length;
+    const after = text[e];
+    if (isHangul(after) && !POPEN.has(f)) {
+      if (spaced) continue;                       // 띄어 쓴 경우엔 조사 뒤가 비어 있어야 함
+      const c = PCONT.find(x => text.startsWith(x, e));
+      if (!c) continue;
+      e += c.length; if (isHangul(text[e])) continue;
+    }
+    return { pt: f, len: f.length };
+  }
+  return null;
+}
+function swapParticle(pt, fs, next) {
+  const cand = PARTICLES.filter(x => x.includes(pt));
+  let pair = cand[0];
+  if (pt === '야' && cand.length > 1) {
+    // 받침 없는 말 + 야: 쉼표·느낌표 앞이면 부르는 말(아/야), 문장 끝이면 서술(이야/야)
+    pair = /^[,!]/.test(next || '') ? ['아', '야'] : ['이야', '야'];
+  }
+  if (!pair) return pt;
+  let np = fs === 'none' ? pair[1] : pair[0];
+  if (pair[0].startsWith('으로') && fs === 'l') np = pair[1];
+  return np;
+}
 function convertNames(text, pairs, opt) {
   const list = pairs.map(p => ({ from: (p.from || '').trim(), to: (p.to || '').trim() })).filter(p => p.from && p.to);
   if (!list.length || !text) return { text, count: 0 };
   list.sort((a, b) => b.from.length - a.from.length);
-  const re = new RegExp('(' + list.map(p => reEsc(p.from)).join('|') + ')' + (opt.particles ? '(' + PFORMS.map(reEsc).join('|') + ')?' : ''), opt.ignoreCase ? 'gi' : 'g');
-  let count = 0;
-  const out = text.replace(re, (m, w, pt) => {
+  const re = new RegExp(list.map(p => reEsc(p.from)).join('|'), opt.ignoreCase ? 'gi' : 'g');
+  let out = '', last = 0, count = 0, m;
+  while ((m = re.exec(text))) {
+    const w = m[0], s = m.index; let e = s + w.length;
+    if (!w) { re.lastIndex++; continue; }
+    // 영어·숫자로 된 단어는 앞뒤가 다른 영어·숫자와 붙어 있으면 다른 단어 (KPC 안의 PC 등)
+    if (/[A-Za-z0-9]/.test(w[0]) && /[A-Za-z0-9]/.test(text[s - 1] || '')) continue;
+    if (/[A-Za-z0-9]/.test(w.slice(-1)) && /[A-Za-z0-9]/.test(text[e] || '')) continue;
     const hit = list.find(p => opt.ignoreCase ? p.from.toLowerCase() === w.toLowerCase() : p.from === w);
-    if (!hit) return m;
+    if (!hit) continue;
     count++;
-    if (!pt) return hit.to;
-    const fs = finalSound(hit.to);
-    if (!fs) return hit.to + pt;
-    const pair = PARTICLES.find(x => x.includes(pt));
-    let np = fs === 'none' ? pair[1] : pair[0];
-    if (pair[0] === '으로' && fs === 'l') np = '로';
-    return hit.to + np;
-  });
-  return { text: out, count };
+    let rep = hit.to;
+    if (opt.particles) {
+      const fs = finalSound(hit.to);
+      const cl = text.slice(e).match(NM_CLOSE)[0];
+      let k = e + cl.length, spaced = false;
+      if (!cl && text[k] === ' ') { spaced = true; k++; }
+      let p = particleAt(text, k, spaced);
+      if (!p && spaced) { spaced = false; k = e + cl.length; p = particleAt(text, k, false); }
+      if (p && fs) {
+        const np = swapParticle(p.pt, fs, text[k + p.len]);
+        rep = hit.to + cl + np; e = k + p.len;
+      } else if (p && !fs && spaced) { p = null; }
+    }
+    out += text.slice(last, s) + rep; last = e; re.lastIndex = e;
+  }
+  return { text: out + text.slice(last), count };
 }
 /* 바꿀 이름 칸 (기본 2칸, 추가 가능) */
 function nameBox(box, onChange) {
   const S = P.settings;
   const draw = () => {
-    box.innerHTML = `<div class="nb-rows">${S.names.map((n, k) => `<div class="nb-row" data-k="${k}"><input type="text" class="nb-from" placeholder="${k === 0 ? '예: kpc' : k === 1 ? '예: 탐사자' : '찾을 단어'}" value="${esc(n.from)}" spellcheck="false"><span class="nb-arrow">→</span><input type="text" class="nb-to" placeholder="${k === 0 ? '예: 천서한' : '바꿀 이름'}" value="${esc(n.to)}" spellcheck="false">${S.names.length > 1 ? `<button type="button" class="nb-del" data-tip="이 칸 지우기">×</button>` : ''}</div>`).join('')}</div>
+    box.innerHTML = `<div class="nb-rows">${S.names.map((n, k) => `<div class="nb-row" data-k="${k}"><input type="text" class="nb-from" placeholder="${k === 0 ? 'ex) KPC' : k === 1 ? 'ex) 탐사자' : '찾을 단어'}" value="${esc(n.from)}" spellcheck="false"><span class="nb-arrow">→</span><input type="text" class="nb-to" placeholder="${k === 0 ? 'ex) 서한' : k === 1 ? 'ex) 해운' : '바꿀 이름'}" value="${esc(n.to)}" spellcheck="false">${S.names.length > 1 ? `<button type="button" class="nb-del" data-tip="이 칸 지우기">×</button>` : ''}</div>`).join('')}</div>
       <div class="nb-opts"><button type="button" class="btn nb-add">+ 칸 추가</button><label><input type="checkbox" class="nb-part" ${S.particles ? 'checked' : ''}> 은/는·이/가 같은 조사를 이름에 맞추기</label><label><input type="checkbox" class="nb-case" ${S.nameCase ? 'checked' : ''}> 대소문자 구분 없이 찾기 (kpc = KPC)</label></div>`;
   };
   draw();
@@ -2242,6 +2470,84 @@ function openNameDialog() {
         return true;
       }
     }],
+  });
+}
+
+/* ---------------- 간단한 맞춤법 검사 (띄어쓰기 · 자주 틀리는 말) ---------------- */
+const jong = ch => { const c = ch ? ch.charCodeAt(0) : 0; return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : -1; };
+// 자주 틀리는 말: [틀린 말, 바른 말, 설명]
+const SP_WORDS = [
+  ['몇일', '며칠', '‘몇 일’이 아니라 ‘며칠’'], ['어떻해', '어떡해', '‘어떻게 해’의 준말은 ‘어떡해’'], ['어떡게', '어떻게', ''], ['웬지', '왠지', '‘왜인지’의 준말은 ‘왠지’'],
+  ['왠만', '웬만', ''], ['왠일', '웬일', ''], ['금새', '금세', '‘금시에’의 준말은 ‘금세’'], ['희안', '희한', ''], ['오랫만', '오랜만', ''], ['어의없', '어이없', ''],
+  ['역활', '역할', ''], ['설레임', '설렘', ''], ['됬', '됐', '‘되었’의 준말은 ‘됐’'], ['되요', '돼요', '‘되어요’의 준말은 ‘돼요’'], ['되서', '돼서', '‘되어서’의 준말은 ‘돼서’'],
+  ['되야', '돼야', '‘되어야’의 준말은 ‘돼야’'], ['않되', '안 되', '‘안 되다’는 ‘안’'], ['뵈요', '봬요', '‘뵈어요’의 준말은 ‘봬요’'], ['구지', '굳이', ''], ['일일히', '일일이', ''],
+  ['깨끗히', '깨끗이', ''], ['틈틈히', '틈틈이', ''], ['곰곰히', '곰곰이', ''], ['내노라', '내로라', ''], ['눈쌀', '눈살', ''], ['설겆이', '설거지', ''], ['할려고', '하려고', ''],
+  ['문안하', '무난하', ''],
+];
+function spellFind(text) {
+  const out = [];
+  const add = (s, e, to, why) => { if (out.some(f => s < f.e && e > f.s)) return; out.push({ s, e, from: text.slice(s, e), to, why }); };
+  let m;
+  for (const [w, to, why] of SP_WORDS) { let i = -1; while ((i = text.indexOf(w, i + 1)) >= 0) add(i, i + w.length, to, why || `‘${w}’ → ‘${to}’`); }
+  // 혼자 쓰는 ‘왠’은 ‘웬’ (‘왠지’만 왠)
+  const reW = /왠(?!지)/g; while ((m = reW.exec(text))) add(m.index, m.index + 1, '웬', '‘왠’은 ‘왠지’에만 써요');
+  // ㄹ 받침 + 께 (할께 → 할게)
+  const reG = /([가-힣])께(?=요|[\s.,!?~…'"’”]|$)/g; while ((m = reG.exec(text))) if (jong(m[1]) === 8) add(m.index + 1, m.index + 2, '게', '‘-ㄹ게’로 써요');
+  // 의존 명사 띄어쓰기: 할수 있다, 갈때, 하는것, 할줄, 할듯, 할뿐, 할만큼
+  const reB = /([가-힣])(수|때|것|줄|듯|뿐|만큼)/g;
+  while ((m = reB.exec(text))) {
+    const j = jong(m[1]), w = m[2], after = text.slice(m.index + 1 + w.length, m.index + 4 + w.length);
+    let ok = false;
+    if (w === '수') ok = j === 8 && /^( ?있| ?없|도 |가 |는 |밖에)/.test(after);
+    else if (w === '때') ok = j === 8 && /^([는에도]|마다|까지|부터|[\s.,!?]|$)/.test(after);
+    else if (w === '것') ok = (j === 8 || j === 4) && /^([이은을도만]|같|[\s.,!?]|$)/.test(after) && !/[그이저]/.test(m[1]);
+    else if (w === '줄') ok = (j === 8 || j === 4) && /^( ?[알몰]|은|도|을)/.test(after);
+    else if (w === '듯') ok = (j === 8 || j === 4) && /^([이한하]|[\s.,]|$)/.test(after);
+    else if (w === '뿐') ok = j === 8;
+    else if (w === '만큼') ok = j === 8 || j === 4;
+    if (ok) add(m.index, m.index + 1 + w.length, m[1] + ' ' + w, `‘${w}’는 앞말과 띄어 써요`);
+  }
+  // 것같다 → 것 같다, 지않다 → 지 않다
+  const reC = /(것)(같)|(지)(않)/g; while ((m = reC.exec(text))) add(m.index, m.index + 2, (m[1] || m[3]) + ' ' + (m[2] || m[4]), '‘같다’·‘않다’는 띄어 써요');
+  // 공백 두 칸 이상, 문장 부호 앞 공백, 쉼표·마침표 뒤 공백 없음
+  const reS = /([^\s]) {2,}(?=[^\s])/g; while ((m = reS.exec(text))) add(m.index + 1, m.index + m[0].length, ' ', '띄어쓰기가 두 칸 이상이에요');
+  const reP = /([가-힣]) +([.,!?])(?![.,!?])/g; while ((m = reP.exec(text))) add(m.index + 1, m.index + m[0].length - 1, '', '문장 부호 앞은 붙여 써요');
+  const reA = /([가-힣])([,.])([가-힣])/g; while ((m = reA.exec(text))) add(m.index + 1, m.index + 2, m[2] + ' ', '문장 부호 뒤는 띄어 써요');
+  return out.sort((a, b) => a.s - b.s);
+}
+function spellApply(text, fixes) {
+  let t = text; fixes.slice().sort((a, b) => b.s - a.s).forEach(f => { t = t.slice(0, f.s) + f.to + t.slice(f.e); }); return t;
+}
+
+function openSpellDialog() {
+  syncAll();
+  const found = [];
+  P.rows.forEach((r, i) => { if (r.t === 's' && r.text) spellFind(r.text).forEach(f => found.push({ id: r.id, n: P.rows.slice(0, i + 1).filter(x => x.t === 's').length, f })); });
+  const body = document.createElement('div');
+  const ctx = (t, f) => {
+    const a = Math.max(0, f.s - 14), b = Math.min(t.length, f.e + 14);
+    return `${a > 0 ? '…' : ''}${esc(t.slice(a, f.s))}<del>${esc(f.from).replace(/ /g, '␣') || '␣'}</del><ins>${esc(f.to).replace(/ /g, '␣') || '(붙임)'}</ins>${esc(t.slice(f.e, b))}${b < t.length ? '…' : ''}`;
+  };
+  body.innerHTML = `<div class="sp-note">간단한 규칙으로 띄어쓰기와 자주 틀리는 말만 찾아 주는 검사기예요. 놓치는 것도, 잘못 짚는 것도 있을 수 있으니 고치기 전에 하나씩 살펴보고, 마지막엔 꼭 한 번 더 직접 읽어 봐 주세요.</div>` +
+    (found.length ? `<div class="sp-head"><label><input type="checkbox" id="spAll" checked> 모두 고르기</label><span>${found.length}군데를 찾았어요</span></div><ul class="sp-list">${found.map((x, k) => {
+      const t = rowById(x.id).text;
+      return `<li><label><input type="checkbox" data-k="${k}" checked><span class="sp-n">${x.n}번</span><span class="sp-ctx">${ctx(t, x.f)}</span></label><span class="sp-why">${esc(x.f.why)}</span></li>`;
+    }).join('')}</ul>` : `<p class="sp-none">스크립트에서 고칠 곳을 찾지 못했어요. 그래도 한 번 직접 읽어 봐 주세요.</p>`);
+  body.addEventListener('change', e => {
+    if (e.target.id === 'spAll') body.querySelectorAll('.sp-list input').forEach(c => { c.checked = e.target.checked; });
+  });
+  dialog({
+    title: '맞춤법 검사', body, wide: true,
+    buttons: found.length ? [{ label: '닫기', value: null }, {
+      label: '고른 것 고치기', cls: 'primary', value: 'ok', check: () => {
+        const pick = [...body.querySelectorAll('.sp-list input:checked')].map(c => found[+c.dataset.k]);
+        if (!pick.length) { toast('고칠 것을 골라 주세요'); return false; }
+        const by = new Map(); pick.forEach(x => { if (!by.has(x.id)) by.set(x.id, []); by.get(x.id).push(x.f); });
+        commit(() => by.forEach((fs, id) => { const r = rowById(id); r.text = spellApply(r.text, fs); }));
+        toast(`${pick.length}군데를 고쳤어요 · Ctrl+Z로 되돌리기`);
+        return true;
+      }
+    }] : [{ label: '닫기', value: null }],
   });
 }
 
@@ -2361,7 +2667,7 @@ function renderSidebar() {
       <input class="nm" value="${esc(c.name)}" data-sb="catname" spellcheck="false">
       <button class="opt" data-sb="catmenu" data-tip="들여쓰기 · 이름 표시 · 삭제">⋯</button>
     </div>`).join('')}</div>
-    <p class="sb-note" style="margin-top:8px">분류는 본문 각 행의 ⋯ 메뉴에서 켜고 꺼요. 한 스크립트에 여러 분류를 겹쳐 넣을 수 있고, 다른 범위를 감싸는 막대가 바깥쪽에 그려져요. 막대 가운데를 끌면 범위째 이동, 양 끝을 끌면 범위가 늘고 줄어요.</p></div>
+    <p class="sb-note" style="margin-top:8px">분류는 본문 각 행의 ⋯ 메뉴나 행 왼쪽 막대 자리의 <b>+</b>로 켜고 꺼요. 막대를 한 번 누르면 지우기·색 바꾸기 메뉴가 나와요. 한 스크립트에 여러 분류를 겹쳐 넣을 수 있고, 다른 범위를 감싸는 막대가 바깥쪽에 그려져요. 막대 가운데를 끌면 범위째 이동, 양 끝을 끌면 범위가 늘고 줄어요.</p></div>
   <div class="sb-sec"><h4>진행 요소 유형 <button class="add" data-sb="addpt">+ 유형 추가</button></h4><div class="catlist">${P.ptypes.map(t => `
     <div class="catitem" data-pt="${t.id}">
       <button class="swb" style="background:${esc(t.color)}" data-sb="ptcolor" data-tip="이 유형 전체 색상 바꾸기"></button>
@@ -2379,6 +2685,15 @@ function renderSidebar() {
   <div class="sb-sec"><h4>저장과 백업</h4>
     <p class="sb-note">작업은 이 브라우저 안에 자동 저장돼요. 브라우저 데이터를 지우면 사라질 수 있으니 프로젝트 파일(.gmw)로 따로 백업해 두세요.</p>
     <div class="sb-btns"><button class="btn" data-sb="export">프로젝트 파일 내보내기</button><button class="btn" data-sb="import">불러오기</button><button class="btn" data-sb="raw">원문 가져오기</button></div>
+  </div>
+  <div class="sb-credit">
+    <p>이 사이트는 Anthropic의 AI인 <b>Claude</b>와 함께 코딩해서(AI 바이브 코딩) 만들었어요.</p>
+    <p><b>글꼴</b> · 기기에 설치된 글꼴을 쓰며 따로 내려받지 않아요.</p>
+    <ul>
+      <li>본문: Pretendard (SIL Open Font License 1.1). 없으면 Noto Sans KR (SIL OFL 1.1), 맑은 고딕·Apple SD 산돌고딕 Neo (운영체제 기본 글꼴)</li>
+      <li>제목: Noto Serif KR (SIL OFL 1.1). 없으면 나눔명조 (SIL OFL 1.1), 바탕·AppleMyungjo (운영체제 기본 글꼴)</li>
+    </ul>
+    <p><b>PDF 읽기</b> · pdf.js (Mozilla, Apache License 2.0)</p>
   </div>`;
   box.scrollTop = scroll;
 }
